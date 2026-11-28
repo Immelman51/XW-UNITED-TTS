@@ -379,6 +379,17 @@ function UnitedSquad.arcsFromAttack(ship)
     return arcs
 end
 
+-- Copie de la configuration ShipDb d'un modèle (états à modèles séparés),
+-- sans le jeton à retourner, que United ne fait pas apparaître.
+local function unitedConfig(model)
+    if not (model and model.config and model.config.States) then
+        return nil
+    end
+    local config = deepcopy(model.config)
+    config.Token = nil
+    return config
+end
+
 local function defaultTexture(textures)
     if textures == nil then
         return nil
@@ -1153,7 +1164,10 @@ function UnitedSquad.build(code, data, shipDb)
                 shipId = modelKey or ("united-" .. tostring(ship.id)),
                 initiative = tonumber(pilot.skill) or 0,
                 moveSet = moveSet,
-                Config = nil,
+                -- Configurations du modèle (ex. ailes ouvertes / fermées du
+                -- X-wing) : sans elles, les parties mobiles n'apparaissent pas.
+                -- Copie sans le jeton de configuration (pas de carte associée).
+                Config = unitedConfig(model),
                 mountingPoints = mountingPoints,
                 arcs = arcs,
                 actSet = actions,
