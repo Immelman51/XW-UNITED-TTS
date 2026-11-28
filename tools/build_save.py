@@ -232,10 +232,21 @@ def generate_data_module(use_local):
 ASSET_URL_RE = re.compile(r"JohnnyCheese/TTS_X-Wing2\.0/(blob/|raw/)?(?:master|[0-9a-f]{40})/")
 ASSET_URL_NEW = r"Immelman51/XW-UNITED-TTS/\1main/"
 
+# Assets modifiés dans ce dépôt : un paramètre de version change l'URL pour
+# que TTS ne réutilise pas l'ancienne image de son cache.
+ASSET_VERSIONED = {
+    "assets/dial/actions/128x128/reinforce.png": "v=2",  # icône bleue (menu T)
+    "assets/dial/actions/128x128/TL.png": "v=2",         # icône bleue (menu T)
+}
+ASSET_VERSIONED_RE = re.compile(
+    r"(Immelman51/XW-UNITED-TTS/(?:blob/|raw/)?main/(" +
+    "|".join(re.escape(p) for p in ASSET_VERSIONED) + r"))(?![?\w])")
+
 
 def rewrite_asset_urls(value):
     if isinstance(value, str):
-        return ASSET_URL_RE.sub(ASSET_URL_NEW, value)
+        value = ASSET_URL_RE.sub(ASSET_URL_NEW, value)
+        return ASSET_VERSIONED_RE.sub(lambda m: m.group(1) + "?" + ASSET_VERSIONED[m.group(2)], value)
     if isinstance(value, list):
         return [rewrite_asset_urls(v) for v in value]
     if isinstance(value, dict):

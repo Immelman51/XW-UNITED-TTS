@@ -2305,7 +2305,7 @@ masterShipDB['yv865auroreclassfreighter'] = {
     agility = 0,
     factions = { ['rebelalliance'] = true, ['scumandvillainy'] = true },
     arcs = { fixed = { range = 3, type = { 'front' } }, turret = { main = { name = 'primary', type = { 'singleturret' } } } },
-    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/large/yv865auroreclassfreighter/yv865auroreclassfreighter.obj'
+    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/large/yv865auroreclassfreighter/yv865auroreclassfreighter.obj?v=2'
 }
 
 -- X-Wing United : Droch-class Boarding Ship (modèle Meshy)
@@ -2370,7 +2370,7 @@ masterShipDB['s161stingerxl'] = {
     agility = 1,
     factions = { ['rebelalliance'] = true },
     arcs = { fixed = { range = 3, type = { 'front' } } },
-    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/large/s161stingerxl/s161stingerxl.obj'
+    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/large/s161stingerxl/s161stingerxl.obj?v=2'
 }
 
 -- X-Wing United : J-Type Star Skiff (modèle Meshy)
