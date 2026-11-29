@@ -2471,6 +2471,38 @@ masterShipDB['nb1hroyalbomber'] = {
     mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/nb1hroyalbomber/nb1hroyalbomber.obj?v=2'
 }
 
+-- X-Wing United : Ginivex-class Fanblade Starfighter (modèle Meshy)
+masterShipDB['ginivexclassfanbladestarfighter'] = {
+    name = 'Ginivex-class Fanblade Starfighter',
+    textures = {
+        standard =
+        'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/ginivexclassfanbladestarfighter/Textures/standard.jpg',
+    },
+    hull = 2,
+    shield = 2,
+    size = 'small',
+    agility = 3,
+    factions = { ['scumandvillainy'] = true },
+    arcs = { fixed = { range = 3, type = { 'front' } } },
+    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/ginivexclassfanbladestarfighter/ginivexclassfanbladestarfighter.obj'
+}
+
+-- X-Wing United : Scarab-Class Droid Fighter (modèle Meshy)
+masterShipDB['scarabclassdroidfighter'] = {
+    name = 'Scarab-Class Droid Fighter',
+    textures = {
+        standard =
+        'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/scarabclassdroidfighter/Textures/standard.jpg',
+    },
+    hull = 1,
+    shield = 2,
+    size = 'small',
+    agility = 2,
+    factions = { ['separatistalliance'] = true },
+    arcs = { fixed = { range = 3, type = { 'front' } } },
+    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/scarabclassdroidfighter/scarabclassdroidfighter.obj'
+}
+
 masterShipDB['rogueclassstarfighter'] = {
     name = 'Rogue-Class Starfighter',
     textures = {
