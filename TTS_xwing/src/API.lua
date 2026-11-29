@@ -128,6 +128,21 @@ function API_AssignDial(argTable)
     DialManagerModule.assignDial(argTable.dial, argTable.ship, argTable.player)
 end
 
+-- Réapplique les données du vaisseau à son cadran (ex. tourelle ajoutée en
+-- cours de partie : le menu A affiche alors les boutons Rotate Arc)
+function API_RefreshShipDial(argTable)
+    local ship = argTable.ship
+    if ship == nil then
+        return
+    end
+    local shipGUID = ship.getGUID()
+    for _, assigned in pairs(DialManagerModule.assignedDials) do
+        if assigned.dial ~= nil and assigned.ship ~= nil and assigned.ship.getGUID() == shipGUID then
+            assigned.dial.call('assignShip', { ship = ship })
+        end
+    end
+end
+
 function API_SetDial(argTable)
     if argTable.set then
         DialManagerModule.setDial(argTable.dial)

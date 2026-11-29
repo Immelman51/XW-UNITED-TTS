@@ -42,7 +42,8 @@ DATA_MODULE = os.path.join(SRC, "Game", "Component", "Spawner", "United", "Unite
 # commence par un des préfixes sont aussi gardés (versions FRA / ENG).
 DATA_FIELDS = {
     "ships": (["name", "id", "chassis", "attack", "agility", "hull", "shields", "actions", "maneuvers", "base"], []),
-    "pilots": (["id", "faction", "ship", "shipId", "skill", "points", "charge", "force", "max_per_squad"],
+    "pilots": (["id", "faction", "ship", "shipId", "skill", "points", "charge", "force", "max_per_squad",
+                "slots"],
                ["name", "ability"]),
     "upgrades": (["id", "slot", "charge", "force", "add_Data"], ["name", "effect"]),
     "leaders": (["leaderid", "leaderfaction", "charge", "logistic"], ["leadername", "leaderability"]),
@@ -54,6 +55,7 @@ DATA_FIELDS = {
 # ajoutés, les autres sont remplacés.
 MODULES = {
     "Global": [
+        "API",
         "Game.Component.Spawner.Spawner",
         "Game.Component.Spawner.United.UnitedFicheScript",
     ],
@@ -78,6 +80,12 @@ MODULES = {
         "Token.TargetLock",
     ],
 }
+
+# Modules remplacés dans TOUS les objets dont le bundle les contient déjà
+# (objets en plusieurs exemplaires, y compris leurs états / apparences)
+SHARED_MODULES = [
+    "Ship.Turret.ArcIndicatorBase",  # indicateurs de tourelle (apparences 1 à 4)
+]
 
 # Fichiers XML inclus (<!-- include X --> ... <!-- include X -->)
 XML_INCLUDES = {
@@ -258,6 +266,7 @@ def walk(objects):
     for obj in objects:
         yield obj
         yield from walk(obj.get("ContainedObjects") or [])
+        yield from walk(list((obj.get("States") or {}).values()))
 
 
 def main():
@@ -282,6 +291,14 @@ def main():
             found.add(guid)
         if guid in XML_INCLUDES:
             obj["XmlUI"] = patch_xml(obj.get("XmlUI") or "", XML_INCLUDES[guid], guid)
+    for module in SHARED_MODULES:
+        marker = f'__bundle_register("{module}"'
+        count = 0
+        for obj in walk(save["ObjectStates"]):
+            if marker in (obj.get("LuaScript") or ""):
+                obj["LuaScript"] = patch_bundle(obj["LuaScript"], [module], obj.get("GUID"))
+                count += 1
+        print(f"  {module} : remplacé dans {count} objets")
     missing = set(MODULES) - found
     if missing:
         sys.exit(f"Objets introuvables dans le mod : {', '.join(sorted(missing))}")

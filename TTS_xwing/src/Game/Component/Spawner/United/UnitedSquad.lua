@@ -347,6 +347,58 @@ local function upgradeAddedActions(upgrade, into)
     end
 end
 
+-- Pilote droïde : il possède un emplacement « Droid » (ou porte une
+-- amélioration dont add_Data vaut "droid"). Ses actions Focus deviennent
+-- des actions Calculate (comme sur la feuille d'impression du builder).
+function UnitedSquad.isDroid(pilot, upgrades)
+    for _, slot in ipairs(type(pilot.slots) == "table" and pilot.slots or {}) do
+        if slot == "Droid" then
+            return true
+        end
+    end
+    for _, upgrade in ipairs(upgrades or {}) do
+        if type(upgrade.add_Data) == "table" and upgrade.add_Data[1] == "droid" then
+            return true
+        end
+    end
+    return false
+end
+
+-- "Fo W" -> "Cc W", "Fo R" -> "Cc R" ; les autres codes sont inchangés
+local function droidCode(code)
+    if type(code) == "string" and code:sub(1, 2) == "Fo" then
+        return "Cc" .. code:sub(3)
+    end
+    return code
+end
+
+-- Copie d'une entrée d'action ({ 0, "Fo W" } ou { 1, "Fo W", "Br R" })
+-- avec Focus remplacé par Calculate
+function UnitedSquad.droidEntry(entry)
+    if type(entry) ~= "table" then
+        return entry
+    end
+    local copy = {}
+    for i, value in ipairs(entry) do
+        copy[i] = (i >= 2) and droidCode(value) or value
+    end
+    return copy
+end
+
+-- Jeu d'actions du cadran : "F" devient "C" (sans doublon)
+function UnitedSquad.droidActionSet(actions)
+    local out = {}
+    for _, code in ipairs(actions) do
+        if code == "F" then
+            code = "C"
+        end
+        if not contains(out, code) then
+            table.insert(out, code)
+        end
+    end
+    return out
+end
+
 -- Arcs pour les vaisseaux sans modèle (dérivés du champ "attack")
 function UnitedSquad.arcsFromAttack(ship)
     local fixedTypes, range = {}, 0
@@ -927,11 +979,14 @@ end
 
 -- Actions affichées : celles du vaisseau, puis celles ajoutées par les
 -- améliorations (sans doublon)
-local function displayActions(ship, upgrades)
+local function displayActions(ship, upgrades, droid)
     local entries, seen = {}, {}
     local function add(entry)
         if type(entry) ~= "table" or entry[2] == nil then
             return
+        end
+        if droid then
+            entry = UnitedSquad.droidEntry(entry)
         end
         local key = table.concat({ tostring(entry[1]), tostring(entry[2]), tostring(entry[3] or "") }, "|")
         if not seen[key] then
@@ -1094,6 +1149,12 @@ function UnitedSquad.build(code, data, shipDb)
             end
         end
 
+        -- Droïde : Focus -> Calculate (cadran et fiche)
+        local droid = UnitedSquad.isDroid(pilot, upgradeRecords)
+        if droid then
+            actions = UnitedSquad.droidActionSet(actions)
+        end
+
         local moveSet = UnitedSquad.moveSet(ship)
 
         local info = {
@@ -1112,7 +1173,7 @@ function UnitedSquad.build(code, data, shipDb)
             chassis = chassisLines(data, ship, lang),
             upgrades = upgradeInfos,
             attacks = attackList(ship),
-            actionEntries = displayActions(ship, upgradeRecords),
+            actionEntries = displayActions(ship, upgradeRecords, droid),
         }
 
         local textures = model and model.textures or nil
@@ -1190,7 +1251,9 @@ function UnitedSquad.build(code, data, shipDb)
         }
         fList.Pilots[index] = spawnPilot
         fList.Upgrades[index] = {}
-        fList.Customization[pilotName] = { tint = tint }
+        -- Couleur avec clés r/g/b/a : les indicateurs de tourelle
+        -- « attachables » (apparences 2 à 4) lisent Data.ColorId.a
+        fList.Customization[pilotName] = { tint = { r = tint[1], g = tint[2], b = tint[3], a = tint[4] } }
         fList.listCost = fList.listCost + points
     end
 
