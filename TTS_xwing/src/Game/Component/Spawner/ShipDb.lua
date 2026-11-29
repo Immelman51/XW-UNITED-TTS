@@ -2484,7 +2484,7 @@ masterShipDB['ginivexclassfanbladestarfighter'] = {
     agility = 3,
     factions = { ['scumandvillainy'] = true },
     arcs = { fixed = { range = 3, type = { 'front' } } },
-    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/ginivexclassfanbladestarfighter/ginivexclassfanbladestarfighter.obj'
+    mesh = 'https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/ships-v2/small/ginivexclassfanbladestarfighter/ginivexclassfanbladestarfighter.obj?v=2'
 }
 
 -- X-Wing United : Scarab-Class Droid Fighter (modèle Meshy)
