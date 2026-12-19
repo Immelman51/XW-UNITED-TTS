@@ -3,19 +3,27 @@ let requestURLships = "https://raw.githubusercontent.com/Immelman51/xwunited/mai
 let requestURLchassis = "https://raw.githubusercontent.com/Immelman51/xwunited/main/chassis.json";
 let requestURLpilots = "https://raw.githubusercontent.com/Immelman51/xwunited/main/pilots.json";
 let requestURLupgrades = "https://raw.githubusercontent.com/Immelman51/xwunited/main/upgrades.json";
+let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/main/remotes.json";
 
-let ships, chassis, pilots, upgrades;
+
+let ships, chassis, pilots, upgrades, remotes;
 
 async function fetchData(url) {
-    console.log("Tentative de chargement depuis :", url); // 👈 ajoute ça
+    console.log("Tentative de chargement depuis :", url);
     let response = await fetch(url);
     if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        throw new Error(`HTTP error! status: ${response.status} (${url})`);
     }
-    return await response.json();
-
-
-}
+    
+    const text = await response.text();
+    try {
+            return JSON.parse(text);
+        } catch (e) {
+            console.error(`JSON invalide dans ${url} :`, e.message);
+            console.log("Début de la réponse :", text.slice(0, 300));
+            throw e;
+        }
+    }
 
 (async () => {
     try {
@@ -24,11 +32,13 @@ async function fetchData(url) {
         chassis = await fetchData(requestURLchassis);
         pilots = await fetchData(requestURLpilots);
         upgrades = await fetchData(requestURLupgrades);
+        remotes = await fetchData(requestURLremotes);
         
         console.log(ships);
         console.log(chassis);
         console.log(pilots);
         console.log(upgrades);
+        console.log(remotes)
 
         // Vous pouvez maintenant utiliser les variables ships, chassis, pilots, et upgrades ici ou dans d'autres fonctions
     } catch (error) {
@@ -42,7 +52,9 @@ async function fetchData(url) {
 
 
 let shipquantity = -1; //compteur qui ne sert pas à compter mais à numéroter les id des menus
+let remotequantity = -1; //compteur qui ne sert pas à compter mais à numéroter les id des menus remote
  let ship_available = [];
+let remote_available = [0];
  let listValidity = true;
  let ship_selected_list = ["","","","","","","",""]; // Dans ce tableau, on va stocker la valeur sélectée de chaque menu_ship
  let pilot_id_available =[];
@@ -50,7 +62,7 @@ let shipquantity = -1; //compteur qui ne sert pas à compter mais à numéroter 
  let factionno2 = "";
  let factionno3 = "";
  let totalcostvalue = 0;
- let logisticEquipped = [0,0,0,0,0,0,0,0];
+ let logisticEquipped = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
  let talentEquipped = [0,0,0,0,0,0,0,0];
  let sumLogisticEquipped = 0;
  
@@ -63,13 +75,18 @@ let shipquantity = -1; //compteur qui ne sert pas à compter mais à numéroter 
  let upgrades_Objects_Val= [[],[],[],[],[],[],[],[]]; // va contenir la liste des contenus des menus slots après validation mais sous forme d'objet
  //let upgradesSelected = [[],[],[],[],[],[],[],[]]; //va contenir les nom des upgrades sélectionnées
  let upgradesSelected_Objects = [[],[],[],[],[],[],[],[]]; //va contenir les objets des upgrades sélectionnées (si rien n'est sélectionné, alors la valeur est -1)
- let y= "0"; //valeur qui indique l'index du pilote podifié
+let remoteSelected_Objects = [[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0]] ; // va contenir les objets des remotes sélectionnées
+ let y= "0"; //valeur qui indique l'index du pilote modifié
  let z= "0"; //valeur qui indique l'index dans le menu de l'élément sélectionné
 let x= "0"; //valeur qui indique l'index du menu d'amélioration sélectionné (sloty_x)
+let Ry= "0"; //valeur qui indique l'index de la remote modifiée
+let Rx= "0"; //valeur qui indique l'index du menu sélectionné : "1" pour le type de remote, "2" pour le nombre de remote
+let Rz= "0"; // valeur qui indique l'index dans le menu de l'élément sélectionné
  let restrict = false;
 let restricted_List = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9]]; //va contenir les noms des upgrades (8 premiers sous tableaux) et pilotes uniques (9eme sous tableau), la 10 ème table contiendra des éléments soumis à certaines fonctions comme solitary.
 let chassis_selected = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]; //va contenir les chassis du pilote (2 chassis max)
 let shipObject_available = []; //comme ship_available, mais contient les objets au lieu des noms
+let remoteObject_available = []; //va contenir tous les objets remotes disponibles
 let hash = "";
 let faction_hash = "";
 const logisticCounter = document.getElementById("logisticCounter");
@@ -117,6 +134,29 @@ function select_ship_list() {//permet de remplir la liste des vaisseaux disponib
        
         };
         
+}
+function select_remote_list() { //permet de remplir la liste des remotes disponibles (remotes_available)
+    factionnameget();
+    
+    remote_available = ["<Select Remote>"];
+    remoteObject_available = [0]; //We initialize it with a value at index 0 to match the remote_available table which has a <Select Remote> at index 0
+    for (let i = 0; i< remotes.length; i++) {
+        if (remotes[i]["factions"].includes(factionno1) || remotes[i]["factions"].includes(factionno2) || remotes[i]["factions"].includes(factionno3)) {
+            remote_available.push(remotes[i]["name_"+language]) ;
+            remoteObject_available.push(remotes[i]);
+            }
+           
+            };
+    }
+
+function select_remoteQuantity_List() { //permet de remettre à Rz=0 le menu remQuantity
+    const menuquantity = document.getElementById('menu_remQuantity_'+Ry);
+    let quantityList = ['<Select Quantity>'];
+    for (j=0; j<remoteSelected_Objects[Ry][0]["max_per_squad"];j++){
+        quantityList.push(j+1); // quantityList becomes ['<Select Quantity>',1,2,3....8] if max_per_squad=8.
+    }
+    populateMenu('menu_remQuantity_'+Ry,quantityList);
+    menuquantity.selectedIndex = 0;
 }
 
 function removeElementsByClass(classname) {//permet de supprimer tous les éléments qui possèdent la class "new". Utile lorsqu'on change de leader
@@ -321,40 +361,76 @@ function fillUpgradesSelected(yy){ //fills the array upgradesSelected_Objects (u
     }
 }
 
-function identifyElement(event){ //sloty_x & index z de l'élément sélectionné, ou pilote dans ce cas x=-1
+function identifyElement(event){ //sloty_x & index z de l'élément sélectionné, ou pilote dans ce cas x=-1. Les Rx/Ry/Rz sont utilisés si un engin distant/remote est sélectionné.
     let slotMe = event.target.id;
-    if (slotMe.indexOf("pilot")>0){ //si l'id contient la chaine "pilot"
+    if (slotMe.indexOf("pilot")>0){ //si l'id begins with la chaine "pilot"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -1;
-    }else if (slotMe.indexOf("menu_ship")===0){ //si l'id contient la chaine "menu_ship"
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("menu_ship")===0){ //si l'id begins with la chaine "menu_ship"
         z = event.target.selectedIndex;
         y = Number(slotMe.slice(-1));
         x = -2;
-    }else if (slotMe.indexOf("slot")===0){ //si l'id contient la chaine "slot"
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("slot")===0){ //si l'id begins with la chaine "slot"
         z = event.target.selectedIndex;
          // Récupération des coordonnées dans l'id "slotY_X"
         let coordinates = slotMe.substring(4).split("_");
         y = Number(coordinates[0]);
         x = Number(coordinates[1]);
-    }else if (slotMe.indexOf("chassis")===0){ //if the id contains the string "chassis"
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("chassis")===0){ //if the id begins with the string "chassis"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -3;
-        
-    }else if (slotMe.indexOf("title")===0){ //if the id contains the string "title"
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("title")===0){ //if the id begins with the string "title"
         z = 0;
         y = Number(slotMe.slice(-1));
         x = -4;
+        Rz = -1;
+        Ry = -1;
+        Rx = -1;
+    }else if (slotMe.indexOf("menu_remote")===0){ //if the id begins with the string "remote"
+        z = -1
+        y = -1
+        x = 0;
+        Rz = event.target.selectedIndex;
+        Ry = Number(slotMe.slice(-1));
+        Rx = 1;
+    }else if (slotMe.indexOf("menu_remQuantity")===0){ // if the id begins with the string "remQuantity"
+        z = -1
+        y = -1
+        x = 0;
+        Rz = event.target.selectedIndex;
+        Ry = Number(slotMe.slice(-1));
+        Rx = 2;
+    }else if (slotMe.indexOf("remoteChassis")===0){ // if the id begins with the string "remQuantity"
+            z = -1
+            y = -1
+            x = 0;
+            Rz = 0;
+            Ry = Number(slotMe.slice(-1));
+            Rx = -3;
     }
    
 }
 
-function updateTotalCost() { //update total cost
+function updateTotalCost() { //update total cost by adding all the selected pilots pilots points and all the remote selected points.
     
     totalcostvalue = 0 ;
     for (j=0; j<8; j++){
         totalcostvalue = totalcostvalue + pilot_list[j]["points"];
+        totalcostvalue = totalcostvalue + remoteSelected_Objects[j][0]["points"]*remoteSelected_Objects[j][1] ; //take the remote cost and multiply it by its quantity
     }
     totalcount= document.getElementById("totalcost");
     totalcount.innerHTML = "TOT<br>"+(50-totalcostvalue);
@@ -383,9 +459,8 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
     }
     
     }
-    for (j=0; j<8; j++){
-        sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
-    }
+    
+    updateLogisticCount();
     
     
     //for (j=0; j<shipquantity+1 ; j++){
@@ -424,6 +499,14 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
                     break;
         }
     }
+   
+
+}
+
+function updateLogisticCount() {
+    for (j=0; j<16; j++){
+        sumLogisticEquipped = sumLogisticEquipped + logisticEquipped[j];
+    }
     let logisticLeaderValue = leaders[leaderObjectSelected['leaderid']]["logistic"];
     logisticCounter.innerHTML = 'LOG<br>'+(logisticLeaderValue-sumLogisticEquipped);
     //We test the list Validity, and if it's not valid, we paint the logistic in red
@@ -433,7 +516,6 @@ function updateUpgradeCount(yy) { //update the table logistic_Equipped and talen
     }else{
         logisticCounter.setAttribute("class","logistic total");
     }
-
 }
 
 function testRestriction (yy,tableRestrictions){//va vérifier si les restrictions sont true, et renvoie la valeur restrict=true si c'est bon
@@ -577,8 +659,58 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
                     break;
                 case "remove" :
                     also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
+                    break;
+                case "also_Occupies" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
+                    break;
+                case "change_chassis" : //on va ajouter une fonction qui permet de changer le chassis du pilote
+                    change_chassis(pilot_list[y]['modifier_func'][m][1],pilot_list[y]['modifier_func'][m][2]);
                     
+                    break;
+                case "reduce_logistic_cost" : //This function is for J-Type Star Skiff chassis ability 'Luxury Cruiser'. It reduces the logistic cost of upgrade parameter by 1.
+                    reduce_logistic_cost(pilot_list[y]['modifier_func'][m][1]);
+                    break;
+                case "may_remove_slots" :
+                    may_remove_slots(pilot_list[y]['modifier_func'][m][1]);
+                    break;
+                case "add_logistic_points" :
+                    add_logistic_points(pilot_list[y]['modifier_func'][m][1]);
+                    break;
+                default :
+                    alert(pilot_list[y]['modifier_func'][m][0]+" is not coded in scriptship.");
+                    break;
+                   
+            }
+        }
+    }
+}
 
+function checkRemoteModifier() { //va checker s'il existe des fonctions dans modifier_func du remote sélectionné et va les executer
+    
+    if (Rz===0) { //if a remote is not selected
+        return;
+    }
+    
+    
+    if (remoteSelected_Objects[Ry][0]['modify'] === true){
+        for (let m = 0; m<remoteSelected_Objects[Ry][0]['modifier_func'].length ; m++){
+            switch (remoteSelected_Objects[Ry][0]['modifier_func'][m][0]) { //on va vérifier le numéro à l'index 0 de chaque table dans modifier_func. Ce numéro indique une fonction à exectuer
+                case 0 :
+                    break;
+               /* case "auto_equip" :
+                   auto_equip(pilot_list[y]['modifier_func'][m][1], pilot_list[y]['modifier_func'][m][2]);
+                    
+                    break;
+                case "add_slots" :
+                    add_slots(pilot_list[y]['modifier_func'][m][1]);
+                
+
+                    break;
+                case "remove" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
+                    break;
+                case "also_Occupies" :
+                    also_Occupies(pilot_list[y]['modifier_func'][m][1]); //, pilot_list[y]['modifier_func'][m][2]);
                     break;
                 case "change_chassis" : //on va ajouter une fonction qui permet de changer le chassis du pilote
                     change_chassis(pilot_list[y]['modifier_func'][m][1],pilot_list[y]['modifier_func'][m][2]);
@@ -590,12 +722,13 @@ function checkPilotModifier() { //va checker s'il existe des fonctions dans modi
                     break;
                 case "may_remove_slots" :
                     may_remove_slots(pilot_list[y]['modifier_func'][m][1]);
-                    break;
+                    break*/
                 case "add_logistic_points" :
-                    add_logistic_points(pilot_list[y]['modifier_func'][m][1]);
+                    add_logistic_points(remoteSelected_Objects[Ry][0]['modifier_func'][m][1]);
+                    updateLogisticCount();
                     break;
                 default :
-                    alert(pilot_list[y]['modifier_func'][m][0]+" is not coded in scriptship.");
+                    alert(remoteSelected_Objects[Ry]['modifier_func'][0][m][0]+" is not coded in scriptship.");
                     break;
                    
             }
@@ -644,6 +777,22 @@ titlezone.textContent = upgrades[tID]['name_'+language];
 
 pointszone.textContent = pilot_list[y]['points'];
 }
+
+function display_remote_Chassis_Points() { //affiche les infos de chassis du remote et son cout (points)
+
+    let chassiszone = document.getElementById("remoteChassis"+Ry);
+    let pointszone = document.getElementById("remotePoints"+Ry);
+    if (Rz===0){ //if no remote is selected
+        chassiszone.textContent = "";
+        pointszone.textContent = '';
+        return;
+    };
+    
+    const chassisID = remoteSelected_Objects[Ry][0]["chassis"][0];
+    chassiszone.textContent = chassis[chassisID]["name"]; //then a remote is selected, we display the name of the chassis ability
+    pointszone.textContent = remoteSelected_Objects[Ry][0]['points'] + "*" + remoteSelected_Objects[Ry][1];
+}
+
 
 function checkUpgradeModifier() { //va checker s'il existe une fonction modify liée à l'upgrade, et va lancer les modifs éventuelles type add_slots ou change_stat
    fillUpgradesSelected(y);
@@ -980,6 +1129,7 @@ function change_chassis(chassisID1,chassisID2) { //Action n°4 : permet de chang
     chassiszone2.textContent = chassis[chassisID2]['name'];
     chassis_selected[y][0] = chassisID1;
     chassis_selected[y][1] = chassisID2;
+  
 
 }
 
@@ -1036,10 +1186,13 @@ function may_remove_slots(slot){ //Action n°10 : permet de retirer des slots
         
 }
 
-function add_logistic_points(val){ //When you select a logistic_supply, logisticEquipped should be updated immediately, and I don't think it should change anymore
-    logisticEquipped[y]=-val;
+function add_logistic_points(val){ //When you select a logistic_supply, logisticEquipped should be updated immediately, and I don't think it should change anymore. update : had to change the code to include the remotes.
+    if (y>-1) { // if a remote is selected, y should be equal to -1, Cf identifyElement()
+        logisticEquipped[y]=-val;
+    }else{ //a remote is selected if y === -1
+        logisticEquipped[8+Ry]=-(val * remoteSelected_Objects[Ry][1]); // first pilots, then remotes in this table.
+    }
 }
-
 
 function solitary() {
 
@@ -1143,10 +1296,13 @@ function leaderSelection(){
     
     document.getElementById("descript_upg").innerHTML="";
     shipquantity = -1;
-
+    remotequantity = -1;
     y= 0;
     x=0;
     z=0;
+    Ry=0;
+    Rx=0;
+    Rz=0;
     //pilot_selected_list=[];
     upgrades_Type = [[],[],[],[],[],[],[],[]];
     upgrades_Objects= [[],[],[],[],[],[],[],[]];
@@ -1155,12 +1311,14 @@ function leaderSelection(){
     upgradesSelected_Objects = [[],[],[],[],[],[],[],[]];
     pilot_objects = [[],[],[],[],[],[],[],[]];
     restricted_List = [[0],[1],[2],[3],[4],[5],[6],[7],[8],[9]];
-    logisticEquipped = [0,0,0,0,0,0,0,0];
+    remoteSelected_Objects = [[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0],[{"points":0},0]] ;
+    logisticEquipped = [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
     pilot_list = [{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0},{name:"",points:0}];
     chassis_selected = [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]];
     restrict = false ;
 
     select_ship_list();
+    select_remote_list();
     
     
     updateTotalCost();
@@ -1207,6 +1365,14 @@ function pilotSelection(numero){
         checkUpgRestriction(numero); //on le refait car il peut y avoir des upgrades disponibles suite à check pilot modfier (exemple : Emon gagne 2 slot de payload ce qui lui permet d'équiper les générateurs de sous munitions)
         
         updateTotalCost();
+}
+
+function remoteSelection(numero){ //PLOP
+    logisticEquipped[8+numero] = 0 ;
+    
+    display_remote_Chassis_Points();
+
+    updateTotalCost();
 }
 
 function add_ship() {//fonction qui permet d'ajouter un nouveau vaisseau. S'active via le bouton Addship
@@ -1434,8 +1600,149 @@ function remove_ship(n) { //fonction qui permet de retirer un vaisseau. S'active
     if (shipquantity>-1){
         shipquantity--;
     }
+}
 
+function add_remote(){ //fonction qui permet de rajouter un engin distant/remote tels que les Logistic Supply
+    remotequantity++;
+    let numero = String(remotequantity);
+    const squad = document.getElementById("squad");
     
+    let newpara = document.createElement('div');
+    let newdiv = document.createElement('div');
+    let newremote = document.createElement('select');
+    let newremotequantity = document.createElement('select');
+    let newzone = document.createElement('div');
+    let newpoints = document.createElement('div');
+    let newinitiative = document.createElement('div');
+    let newremovebutton = document.createElement('button');
+    let newchassis = document.createElement('div');
+    
+    newpara.setAttribute('id','remP'+remotequantity);
+    newpara.setAttribute('class','new remote '+remotequantity);
+    newdiv.setAttribute('id','remote'+numero);
+    newdiv.setAttribute('class','ship');
+    newremote.setAttribute('id','menu_remote_'+numero );
+    newremote.setAttribute('class','menu shipmenu' );
+    newremotequantity.setAttribute('id','menu_remQuantity_'+numero);
+    newremotequantity.setAttribute('class','menu shipmenu pilotmenu');
+    newinitiative.setAttribute('id','initiativeRemote'+numero);
+    newinitiative.setAttribute('class','initiative');
+    newremovebutton.setAttribute('id','removeBRemote'+numero);
+    newremovebutton.setAttribute('class','bouton removeB');
+    newpoints.setAttribute('id','remotePoints'+numero);
+    newpoints.setAttribute('class','points');
+    
+    newzone.setAttribute('id','zoneRemote'+numero);
+    newzone.setAttribute('class','zone');
+    newchassis.setAttribute('id','remoteChassis'+numero);
+    newchassis.setAttribute('class','chassis');
+ 
+    
+    newpara.appendChild(newdiv);
+    newpara.appendChild(newzone)
+    newdiv.appendChild(newremote);
+    newdiv.appendChild(newremotequantity);
+    newdiv.appendChild(newinitiative);
+    newdiv.appendChild(newremovebutton);
+    newdiv.appendChild(newpoints);
+    newzone.appendChild(newchassis);
+    squad.appendChild(newpara);
+    
+
+    populateMenu("menu_remote_"+numero, remote_available);
+    
+    newremote.addEventListener('input', function(event) {     //ajout de l'écoute d'un input sur le nouveau menu newremote
+        identifyElement(event);
+        remoteSelected_Objects[Ry] = [remoteObject_available[Rz],0];
+        select_remoteQuantity_List(); //on remplit le menu remQuantity, et on le remet sur l'index 0
+        displayDescriptionRemote(event);
+        
+               
+    }) ;
+    
+    newremotequantity.addEventListener('input', function(event) {
+        identifyElement(event);
+        remoteSelected_Objects[Ry][1] = newremotequantity.selectedIndex;
+        remoteSelection(Ry);
+        checkRemoteModifier();
+        updateTotalCost();
+    }) ;
+
+    newremote.addEventListener('mouseover', function(event){
+        identifyElement(event);
+        displayDescriptionRemote(event);
+        
+    })
+    
+    
+    newchassis.addEventListener('click', function(event){
+        identifyElement(event);
+        display_chassis_title_window(event);
+    })
+    
+    
+    
+    
+    newremovebutton.textContent = 'Del';
+    
+    newremovebutton.addEventListener('click', function(event){ //we code the remove button located on the same line as the pilot and ship
+        let buttonID = event.target.id;
+        xB = buttonID.slice(-1);
+        yB = Number(xB);
+        rQ = remotequantity;
+        
+        remove_remote(xB);
+        
+        for (w=yB ; w<(rQ) ; w++) {
+            
+            remoteSelected_Objects[w]=remoteSelected_Objects[w+1];
+            
+            
+            div_pxB1 = document.getElementById("remP"+(w+1));
+            div_pxB1.setAttribute('class', 'newremote '+w);
+            div_pxB1.setAttribute('id', 'remP'+w);
+            div_remoteMenuxB1 = document.getElementById("menu_remote_"+(w+1));
+            div_remoteMenuxB1.setAttribute('id','menu_remote_'+w);
+            div_remQuantityMenuxB1 = document.getElementById("menu_remQuantity_"+(w+1));
+            div_remQuantityMenuxB1.setAttribute('id','menu_remQuantity_'+w);
+            
+            div_zonexB1 = document.getElementById('zoneRemote'+(w+1));
+            div_zonexB1.setAttribute('id', 'zoneRemote'+w);
+            div_chassisxB1 = document.getElementById('remoteChassis'+(w+1));
+            div_chassisxB1.setAttribute('id', 'remoteChassis'+w);
+           
+           
+            div_pointsxB1 = document.getElementById('remotePoints'+(w+1));
+            div_pointsxB1.setAttribute('id', 'remotePoints'+w);
+            div_removeButtonxB1 = document.getElementById('removeBRemote'+(w+1));
+            div_removeButtonxB1.setAttribute('id', 'removeBRemote'+w);
+        
+            
+            initiativexB1 =document.getElementById('initiativeRemote'+(w+1));
+            initiativexB1.setAttribute('id','initiativeRemote'+w);
+            
+            logisticEquipped[8+w]=logisticEquipped[8+w+1];
+            
+            
+        }
+        //If the remote that was removed was not the last one, we have to delete the 'last remote in the list' datas that are still present in its former place number (which is now the actual shipquantity. For example, we have remote0 remote1 and remote2, so rQ=3. we remove remote1. the remove_remote(1) executes, and then rQ=2. The 'for' loop above excutes from 1, to rQ=2 excluded. So we have now remote0, newremote1=oldremote2, AND we haven't erased the data of oldremote2. We just have copied them)
+        remoteSelected_Objects[rQ]= [{"points":0},0];
+        logisticEquipped[8+rQ]=0;
+        rQ--;
+        updateTotalCost();
+        updateLogisticCount();
+        
+    })
+    
+}
+
+function remove_remote(yy){
+    removeElementsByClass("new remote "+yy); //retire la balise <p> qui contient tous les éléments
+    
+    remoteSelected_Objects[yy]=[{"points":0},0];
+    if (remotequantity>-1){
+        remotequantity--;
+    }
 }
 
 function displayDescriptionPilot(i) { //permet d'afficher la capacité du pilote en bas de page
@@ -1556,10 +1863,11 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
             for (k=0;k<upgradesSelected_Objects[y][x]["charge"][0];k++){
                 switch (upgradesSelected_Objects[y][x]["charge"][1]) {
                     case 'yellow':
-                        description_upg_pil_Field.innerHTML += description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
+                        description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
                         break;
                     case 'red':
                         description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
+                        break;
                     default :
                         break;
                 }
@@ -1580,6 +1888,43 @@ function displayDescriptionUpgrade(event){ //permet d'afficher l'effet de l'amé
     }
 }
 
+function displayDescriptionRemote(event) {
+    description_upg_pil_Field=document.getElementById("descript_upg");
+    description_upg_pil_Field.innerHTML="";
+    
+    if (Rz===0){
+        return;
+    }
+    
+    if (remoteSelected_Objects[Ry][0]["charge"][0] > 0) {
+        for (k=0;k<remoteSelected_Objects[Ry][0]["charge"][0];k++){
+            switch (remoteSelected_Objects[Ry][0]["charge"][1]) {
+                case 'yellow':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestat.png">';
+                    break;
+                case 'red':
+                    description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargestatRed.png">';
+                    break;
+                default :
+                    break;
+            }
+        }
+        switch (remoteSelected_Objects[Ry][0]["charge"][2]){
+            case '+':
+                description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeplus.png">';
+                break;
+            case '-':
+                description_upg_pil_Field.innerHTML = description_upg_pil_Field.innerHTML + '<img class="inline-img" src="img/chargeminus.png">';
+                break;
+            default:
+                break;
+        }
+        
+        description_upg_pil_Field.innerHTML += remoteSelected_Objects[Ry][0]["ability_"+language];
+        
+        
+    }
+}
 
 function display_chassis_title_window(event) { //allows to display the chassis window when the user clicks on the chassis name
     chassistarget = event.target.id;
@@ -1595,12 +1940,15 @@ function display_chassis_title_window(event) { //allows to display the chassis w
     
     let chSel = chassis_selected[y];
     switch (targettype) {
-        case 'chassis1' :
-        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[0]]['effect3_'+language] +'</div>';  
+        case 'chassis1' : //it's a pilot chassis
+        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[0]]['effect3_'+language] +'</div>';
         break;
-        case 'chassis2' : 
-        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[1]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[1]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[1]]['effect3_'+language] +'</div>';    
+        case 'chassis2' :  //it's a pilot chassis
+        chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[chSel[1]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[chSel[1]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[chSel[1]]['effect3_'+language] +'</div>';
         break;
+        case 'remoteChassis' : //it's a remote chassis
+            chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect1_'+language]+ '</div><div id="effect2" class="effect2">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect2_'+language] + '</div><div id="effect3" class="effect3">' + chassis[remoteSelected_Objects[Ry][0]["chassis"][0]]['effect3_'+language] +'</div>';
+            break;
         case 'title' :
         chassisWindow.innerHTML = '<div id="effect1" class="effect1">'+upgrades[pilot_list[y]['titleID']]['name_'+language]+ '</div><div id="effect2" class="effect2">' + upgrades[pilot_list[y]['titleID']]['effect_'+language] +'</div>';  
         break;
@@ -1643,31 +1991,43 @@ leaderselect.addEventListener("input", function() {
 const addMenuButton = document.getElementById("addshipbutton");
 addMenuButton.addEventListener('click', add_ship);
 
+//permet d'associer la fonction add_remote au bouton addremote
+const addMenuRemoteButton = document.getElementById("addremotebutton");
+addMenuRemoteButton.addEventListener('click', add_remote);
 
 
-function hasher(){ //on inscrit dans hash le nombre de vaisseaux (shipquantity+1) on va transformer tous les ids du ship pilote et upgrades séparés par la lettre "z", chaque info différente (pilot, upgrades, modifiers) est séparée par des x, puis chaque vaisseaux différents séparés par ",".
-    hash = String(leaderObjectSelected['leaderid']) + ',';
+
+
+function hasher(){ //on va transformer tous les ids du ship pilote et upgrades séparés par la lettre "u", chaque info différente (pilot, upgrades, modifiers) est séparée par des x, puis chaque vaisseaux différents séparés par ",".
+    hash = String(leaderObjectSelected['leaderid']) + ';';
     
     
     
-    for(i = 0; i<shipquantity+1; i++) { 
+    for(i = 0; i<shipquantity+1; i++) {
         
+        if (pilot_list[i]['id'] === undefined) continue; // menu vaisseau sans pilote choisi
         let string_pilot_ID = String(pilot_list[i]['id']);
-        hash = hash + string_pilot_ID +"u"; // 
+        hash = hash + string_pilot_ID +"u"; //
         
         for (let j = 0; j < upgradesSelected_Objects[i].length; j++){
             if (typeof upgradesSelected_Objects[i][j] === "object"){ //If it's not an object, it's a number equal to -1
                 hash = hash + upgradesSelected_Objects[i][j]["id"] + "u"; // les u correspondent à un changement d'upgrade
-            } }
-    
-    hash = hash.slice(0,-1); //on retire le u final
-    hash = hash + "," ; // la virgule correspond à un changement de vaisseau
+            }
+        }
+        
+        hash = hash.slice(0,-1); //on retire le u final
+        hash = hash + "," ; // la virgule correspond à un changement de vaisseau
     }
-    
-
-hash = hash+language; //on ajoute la langue à la fin du code
+    if (hash.endsWith(",")) hash = hash.slice(0,-1); // on retire la , en trop
+    hash += ";"; //before introducing remotes, we mark it with ';'
+    const remotesHash = []; // ;remote1ID'r'remote1quantity'r'remote2ID'r'remote2quantity...;
+    for(i=0;i<remotequantity+1;i++){ // On rajoute les remotes
+        if (remoteSelected_Objects[i][0]["id"] === undefined) continue; // menu remote sans remote choisi
+        remotesHash.push(remoteSelected_Objects[i][0]["id"] + "r" + remoteSelected_Objects[i][1]);
+    }
+    hash = hash + remotesHash.join("r");
+    hash = hash + ";" + language; //on ajoute la langue à la fin du code (une seule fois, même sans remote)
 }
-
 
 
 // we code the code function to display a popupwindow to get the squad code.
@@ -1680,95 +2040,122 @@ const closeBtn = document.getElementById('closeBtn');
 let codeText = document.getElementById('codeText');
 
 
-function loadSquadwithCode(e) {
-    e.preventDefault();
-    loadingCode = document.getElementById('loadingCode');
-    //we get the code and we turn it into an array (indexes)
-    hash = loadingCode.value;
-    indexes = hash.split(',');
-    for (k=0 ; k<indexes.length ; k++){
-        if(indexes[k]==='undefined'){
-            indexes.splice(k, 1);
-        }
-    }
-    
-    //we select the leader in the menu, then we add the first ship
-    leaderselect = document.getElementById("menu_leader");
-    leaderselect.selectedIndex = indexes[0] ;
-    leaderObjectSelected['leaderid'] = indexes[0];
-    
-    //we have to select the faction manually because, the function to do this is in scriptleader.js
-    let factionval1 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][0];
-    let factionval2 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][1];
-    let factionval3 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][2];
-    document.querySelector(".faction1").textContent = factionval1;
-    document.getElementById("faction1logo").setAttribute("src",'img/'+factionval1+'mini.png') ;
-    document.querySelector(".faction2").textContent = factionval2;
-    document.getElementById("faction2logo").setAttribute("src",'img/'+factionval2+'mini.png') ;
-    document.querySelector(".faction3").textContent = factionval3;
-    document.getElementById("faction3logo").setAttribute("src",'img/'+factionval3+'mini.png') ;
-
-
-    leaderSelection();
-    
-    add_ship();
-    
-    //then we take each entry in indexes which correspond to pilot ID and the upgrades equipped ID.
-    //First We select the ship
-    for(l=1 ; l<indexes.length ; l++){
-        y=l-1;
-        const pilotL = indexes[l].split('u');
-        const shipSelected = pilots[pilotL[0]]['ship'];
-        let shipMenu = document.getElementById('menu_ship_'+(l-1));
-        for (m=1 ; m<shipMenu.length ; m++){
-            if(shipSelected === shipMenu.options[m].value){
-                shipMenu.selectedIndex = m;
-                
-                break;
-            }  
-        }
-        if(l<indexes.length-1){ //We have to add a new ship if it's not the last of the list
-            add_ship();
-        }
-        select_pilot_list();
-        //shipSelection(l-1);
-
-        //then we select the pilot 
-        let pilotMenu = document.getElementById('menu_pilot_'+(l-1));
-        for (m=0 ; m<pilot_objects[l-1].length ; m++){
-                if(parseInt(pilotL[0]) === pilot_objects[l-1][m]['id']){
-                pilotMenu.selectedIndex = m+1;
-                z=m+1; //we simulate the click by selecting x/y/z values. they are used in most of the functions
-                x=-1;
-                break;
+    function loadSquadwithCode(e) {
+        e.preventDefault();
+        loadingCode = document.getElementById('loadingCode');
+        //we get the code and we turn it into an array (indexes)
+        hash = loadingCode.value;
+        indexes = hash.split(';'); //indexes = [leaderID,pilotsAndUpgradesString,RemotesString,language]
+        pilotsAndUpgrades = indexes[1].split(','); // pilotsAndUpgrades=[pid1uuid1,pid2uuid1uuid2,...]
+        /*for (k=0 ; k<pilotsAndUpgrades.length ; k++){
+            if(pilotsAndUpgrades[k]==='undefined'){
+                pilotsAndUpgrades.splice(k, 1);
             }
         }
-        pilotSelection(l-1);
+        */
+        //we select the leader in the menu, then we add the first ship
+        leaderselect = document.getElementById("menu_leader");
+        leaderselect.selectedIndex = indexes[0] ;
+        leaderObjectSelected['leaderid'] = indexes[0];
         
-        //then we select the upgrades
-        for (m=1 ; m<pilotL.length ; m++){
-            
-            //We'll look for the upgrade id in upgrade_ObjectsVal
-            for (n=0 ; n<upgrades_Objects_Val[l-1].length ; n++){
-                x=n;
-                for(p=0 ; p<upgrades_Objects_Val[l-1][n].length ; p++){
-                    if (parseInt(pilotL[m]) === upgrades_Objects_Val[l-1][n][p]['id']){
-                        const menuToModify = document.getElementById('slot'+(l-1)+'_'+n);
-                        menuToModify.selectedIndex = p+1;
-                        z=p+1;
-                        upgradesSelected_Objects[l-1][n] = upgrades_Objects_Val[l-1][n][p];
-                        break;
-                    }
+        //we have to select the faction manually because, the function to do this is in scriptleader.js
+        let factionval1 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][0];
+        let factionval2 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][1];
+        let factionval3 = leaders[leaderObjectSelected['leaderid']]["leaderfaction"][2];
+        document.querySelector(".faction1").textContent = factionval1;
+        document.getElementById("faction1logo").setAttribute("src",'img/'+factionval1+'mini.png') ;
+        document.querySelector(".faction2").textContent = factionval2;
+        document.getElementById("faction2logo").setAttribute("src",'img/'+factionval2+'mini.png') ;
+        document.querySelector(".faction3").textContent = factionval3;
+        document.getElementById("faction3logo").setAttribute("src",'img/'+factionval3+'mini.png') ;
+        
+        
+        leaderSelection();
+        
+        add_ship();
+        
+        //then we take each entry in indexes which correspond to pilot ID and the upgrades equipped ID.
+        //First We select the ship
+        for(l=0 ; l<pilotsAndUpgrades.length ; l++){
+            y=l;
+            const pilotL = pilotsAndUpgrades[l].split('u'); //pilotL = [pilotID,upgrade1ID,upgrade2ID...]
+            const shipSelected = pilots[pilotL[0]]['ship'];
+            let shipMenu = document.getElementById('menu_ship_'+l);
+            for (m=1 ; m<shipMenu.length ; m++){
+                if(shipSelected === shipMenu.options[m].value){
+                    shipMenu.selectedIndex = m;
+                    
+                    break;
                 }
+            }
+            if(l<pilotsAndUpgrades.length){ //We have to add a new ship if it's not the last of the list
+                add_ship();
+            }
+            select_pilot_list();
+            //shipSelection(l-1);
+            
+            //then we select the pilot
+            let pilotMenu = document.getElementById('menu_pilot_'+l);
+            for (m=0 ; m<pilot_objects[l].length ; m++){
+                if(parseInt(pilotL[0]) === pilot_objects[l][m]['id']){
+                    pilotMenu.selectedIndex = m+1;
+                    z=m+1; //we simulate the click by selecting x/y/z values. they are used in most of the functions
+                    x=-1;
+                    break;
+                }
+            }
+            pilotSelection(l);
+            
+            //then we select the upgrades
+            for (m=1 ; m<pilotL.length ; m++){
                 
+                //We'll look for the upgrade id in upgrade_ObjectsVal
+                for (n=0 ; n<upgrades_Objects_Val[l].length ; n++){
+                    x=n;
+                    for(p=0 ; p<upgrades_Objects_Val[l][n].length ; p++){
+                        if (parseInt(pilotL[m]) === upgrades_Objects_Val[l][n][p]['id']){
+                            const menuToModify = document.getElementById('slot'+l+'_'+n);
+                            menuToModify.selectedIndex = p+1;
+                            z=p+1;
+                            upgradesSelected_Objects[l][n] = upgrades_Objects_Val[l][n][p];
+                            break;
+                        }
+                    }
+                    
+                }
+                updateUpgradeCount(l);
+                update_restricted_List(l);
+                getLeaderObject();
             }
-        updateUpgradeCount(l-1);
-        update_restricted_List(l-1);
-        getLeaderObject();
-            }
+            
+        }
         
+        //we add the eventual remotes
+        remotesString = indexes[2] ? indexes[2].split("r") : []; // remotesString=[remote1ID,remote1Qty,remote2ID,remote2Qty...] ; [] si pas de remote
+        select_remote_list(); //fills remoteObject_available table
+        for (let r = 0; r + 1 < remotesString.length; r += 2) { // on avance de 2 en 2 : un ID puis sa quantité
+            const remoteID = Number(remotesString[r]);
+            const remoteQty = Number(remotesString[r+1]);
+            // index du remote dans le menu (l'index 0 est <Select Remote>)
+            const indexMenu = remoteObject_available.findIndex((obj, idx) => idx > 0 && obj["id"] === remoteID);
+            if (indexMenu === -1) {
+                console.log("Remote " + remoteID + " introuvable ou non disponible pour cette faction : ignoré.");
+                continue;
+            }
+            add_remote(); // crée le menu remote n° remotequantity
+            // on reproduit ce que font les écouteurs 'input' des menus remote et quantité
+            Ry = remotequantity;
+            Rz = indexMenu;
+            document.getElementById("menu_remote_"+Ry).selectedIndex = indexMenu;
+            remoteSelected_Objects[Ry] = [remoteObject_available[indexMenu], 0];
+            select_remoteQuantity_List(); // remplit le menu quantité selon max_per_squad
+            document.getElementById("menu_remQuantity_"+Ry).selectedIndex = remoteQty;
+            remoteSelected_Objects[Ry][1] = remoteQty;
+            remoteSelection(Ry);
+            checkRemoteModifier();
         }
     }
+    
 
 linkToDisplayCode.addEventListener('click', (e) => {
     e.preventDefault();

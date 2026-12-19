@@ -158,12 +158,12 @@
             "slot": "Talent-elite",
             "points": 0,
             "talent_points": 0,
-            "effect_FRA": " <img class='inline-img' src='img/chargeplus.png'>Lorsqu’une action échoue, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour effectuer une autre action.",
-            "effect_ENG": " <img class='inline-img' src='img/chargeplus.png'> When you perform an action that fails, you may spend 1 <img class='inline-img' src='img/charge.png'> to perform another action.",
+            "effect_FRA": "Lorsqu’une action échoue, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour effectuer une autre action.",
+            "effect_ENG": "When you perform an action that fails, you may spend 1 <img class='inline-img' src='img/charge.png'> to perform another action.",
             "faction": "",
             "add_Data": [0],
             "force": 0,
-            "charge": [1,"+"]
+            "charge": [1,"yellow","+"]
         
         },
         {
@@ -271,8 +271,8 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"yellow","+"],
-            "effect_FRA": " <img class='inline-img' src='img/chargeplus.png'> Tant que vous défendez ou que vous effectuez une attaque, s’il n’y a aucun autre vaisseau allié à portée 0–2, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour relancer 1 de vos dés.",
-            "effect_ENG": " <img class='inline-img' src='img/chargeplus.png'> While you defend or attack, if there's no other friendly ship at range 0-2, you may spend 1 <img class='inline-img' src='img/charge.png'> to reroll 1 die.",
+            "effect_FRA": "Tant que vous défendez ou que vous effectuez une attaque, s’il n’y a aucun autre vaisseau allié à portée 0–2, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour relancer 1 de vos dés.",
+            "effect_ENG": "While you defend or attack, if there's no other friendly ship at range 0-2, you may spend 1 <img class='inline-img' src='img/charge.png'> to reroll 1 die.",
             "faction": ""
         },
         
@@ -344,8 +344,8 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"red","0"],
-            "effect_FRA": "<img class='inline-img' src='img/chargestatRed.png'> Action : récupérez 1 <img class='inline-img' src='img/charge.png'>.<br>Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour récupérer 1 bouclier.",
-            "effect_ENG": "<img class='inline-img' src='img/chargestatRed.png'> Action : recover  1 <img class='inline-img' src='img/charge.png'>.<br>Action : spend 1 <img class='inline-img' src='img/charge.png'> to recover 1 shield.",
+            "effect_FRA": "Action : récupérez 1 <img class='inline-img' src='img/charge.png'>.<br>Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour récupérer 1 bouclier.",
+            "effect_ENG": "Action : recover  1 <img class='inline-img' src='img/charge.png'>.<br>Action : spend 1 <img class='inline-img' src='img/charge.png'> to recover 1 shield.",
             "faction": ""
         },
 {
@@ -578,9 +578,9 @@
             "range": [2,3],
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","0"],
-            "effect_FRA": "Attaque (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : Dépensez 1 <img class='inline-img' src='img/charge.png'>. Si le défenseur est dans votre <img class='inline-img' src='img/bulls.png'>, vous pouvez dépenser 1 ou plusieurs <img class='inline-img' src='img/charge.png'> pour relancer autant de dés d’attaque.",
-            "effect_ENG": "Attack (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> range 2-3 : Spend 1 <img class='inline-img' src='img/charge.png'>. If the defender is in your <img class='inline-img' src='img/bulls.png'>, you may spend 1 or several <img class='inline-img' src='img/charge.png'> to reroll as many attack dice.",
+            "charge": [2,"yellow","0"],
+            "effect_FRA": "Attaque (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : Dépensez 1 <img class='inline-img' src='img/charge.png'>. Le défenseur reçoit un jeton épuisement.",
+            "effect_ENG": "Attack (<img class='inline-img' src='img/Fo W.png'>): 3<img class='inline-img' src='img/attackF.png'> range 2-3 : Spend 1 <img class='inline-img' src='img/charge.png'>. The defender receives 1 deplete token.",
             "restrictions": [1,"upgrade", "Torpedo",""],
             "faction": "",
             "modifier_func": [
@@ -630,7 +630,7 @@
             "available": true,
             "modify": false,
             "slot": "Torpedo",
-            "points": 4,
+            "points": 2,
             "attack": ["BULL",3],
             "range": [1,2],
             "add_Data": [0],
@@ -648,7 +648,7 @@
             "available": true,
             "modify": false,
             "slot": "Torpedo",
-            "points": 4,
+            "points": 2,
             "attack": ["BULL",4],
             "range": [1],
             "add_Data": [0],
@@ -666,7 +666,7 @@
             "available": true,
             "modify": false,
             "slot": "Torpedo",
-            "points": 2,
+            "points": 1,
             "attack": ["BULL",2],
             "range": [2,3],
             "add_Data": [0],
@@ -686,7 +686,7 @@
             "available": true,
             "modify": false,
             "slot": "Torpedo",
-            "points": 4,
+            "points": 2,
             "attack": ["F",3],
             "range": [1],
             "add_Data": [0],
@@ -1125,7 +1125,7 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"addBoWAction",""],
-            "points": 1,
+            "points": 2,
             "effect_FRA": "Nécessite que votre vaisseau dispose de l'action <img class='inline-img' src='img/Bo W.png'> rouge. Donne l'action <img class='inline-img' src='img/Bo W.png'> blanche",
             "effect_ENG": "You need the red <img class='inline-img' src='img/Bo W.png'> action to equip this card. You gain the white <img class='inline-img' src='img/Bo W.png'> action.",
             "faction": "",
@@ -1179,8 +1179,8 @@
             "force": 0,
             "charge": [1,"yellow","0"],
             "points": 5,
-            "effect_FRA": " Lorsque vous devriez recevoir une carte de dégat face cachée, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour la défausser à la place.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'> When you would receive a facedown damage card, you may spend 1<img class='inline-img' src='img/charge.png'> instead.",
+            "effect_FRA": "Lorsque vous devriez recevoir une carte de dégat face cachée, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour la défausser à la place.",
+            "effect_ENG": "When you would receive a facedown damage card, you may spend 1<img class='inline-img' src='img/charge.png'> instead.",
             "faction": ""
           
         },
@@ -1327,8 +1327,8 @@
             "force": 0,
             "charge": [2,"yellow","+"],
             "points": 7,
-            "effect_FRA": "  <img class='inline-img' src='img/chargeplus.png'>Augmentez les portées de l’action brouillage de 1. Lorsque vous défendez, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour dégrader 1 dé d’attaque.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'>  <img class='inline-img' src='img/chargeplus.png'> Increase the range of the jam action by 1. While you defend, you may spend 1<img class='inline-img' src='img/charge.png'> to downgrade 1 attack die.",
+            "effect_FRA": "Augmentez les portées de l’action brouillage de 1. Lorsque vous défendez, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour dégrader 1 dé d’attaque.",
+            "effect_ENG": "Increase the range of the jam action by 1. While you defend, you may spend 1<img class='inline-img' src='img/charge.png'> to downgrade 1 attack die.",
             "faction": ""
         },
 {
@@ -1477,11 +1477,11 @@
             "slot": "Calculator",
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","-"],
+            "charge": [2,"yellow","-"],
             "points": 3,
             "max_per_squad": 1,
-            "effect_FRA": "   <img class='inline-img' src='img/chargeminus.png'> Mise en place : vous commencez en réserve. Vous pouvez dépenser entre 0 et 2 <img class='inline-img' src='img/charge.png'>.<br>Au début de la phase de planification, s’il n’y a plus de <img class='inline-img' src='img/charge.png'> active, placez votre vaisseau intégralement à portée 1 d’un bord de l’aire de jeu.",
-            "effect_ENG": "img class='inline-img' src='img/chargestat.png'>   <img class='inline-img' src='img/chargeminus.png'> SETUP : you begin in reserve. You may spend between 0 or 2<img class='inline-img' src='img/charge.png'>.<br>At the start of planification phase, if there's no active <img class='inline-img' src='img/charge.png'>, place your ship within range 1 of a map edge.",
+            "effect_FRA": "Mise en place : vous commencez en réserve. Vous pouvez dépenser entre 0 et 2 <img class='inline-img' src='img/charge.png'>.<br>Au début de la phase de planification, s’il n’y a plus de <img class='inline-img' src='img/charge.png'> active, placez votre vaisseau intégralement à portée 1 d’un bord de l’aire de jeu.",
+            "effect_ENG": "SETUP : you begin in reserve. You may spend between 0 or 2<img class='inline-img' src='img/charge.png'>.<br>At the start of planification phase, if there's no active <img class='inline-img' src='img/charge.png'>, place your ship within range 1 of a map edge.",
             "faction": ""
         },
          {
@@ -1529,9 +1529,9 @@
             "points": 5,
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","0"],
-            "effect_FRA": "   Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour réparer 1 carte de dégât face cachée.<br>Action : réparez 1 carte de dégât Vaisseau face visible.",
-            "effect_ENG": "   ACTION : Spend 1 <img class='inline-img' src='img/charge.png'> to repair 1 facedown damage card.<br>ACTION : repair 1 faceup ship damage card.",
+            "charge": [2,"yellow","0"],
+            "effect_FRA": "Action : dépensez 1 <img class='inline-img' src='img/charge.png'> pour réparer 1 carte de dégât face cachée.<br>Action : réparez 1 carte de dégât Vaisseau face visible.",
+            "effect_ENG": "ACTION : Spend 1 <img class='inline-img' src='img/charge.png'> to repair 1 facedown damage card.<br>ACTION : repair 1 faceup ship damage card.",
             "faction": ["Rebel_Alliance"]
         },
          {
@@ -1581,9 +1581,9 @@
             "faction": ["Rebel_Alliance"],
             "add_Data": [0],
             "force": 0,
-            "charge": [3,"yellow","+"],
-            "effect_FRA": "   <img class='inline-img' src='img/chargeplus.png'> Au début de la phase de fin, vous pouvez dépenser 3 <img class='inline-img' src='img/charge.png'>. Chaque vaisseau allié peut retirer 1 marqueur de stress.",
-            "effect_ENG": "   <img class='inline-img' src='img/chargeplus.png'> At the beginning of End Phase, you may spend 3 <img class='inline-img' src='img/charge.png'>. Each friendly ship may remove 1 stress token."
+            "charge": [2,"yellow","+"],
+            "effect_FRA": "Au début de Planification, vous pouvez dépenser 2 <img class='inline-img' src='img/charge.png'>. Durant ce tour, chaque vaisseau allié ignore ses marqueurs de stress.",
+            "effect_ENG": "At the beginning of Planning Phase, you may spend 2 <img class='inline-img' src='img/charge.png'>. During this turn friendly ships ignore stress tokens."
         },
         {
             "name_FRA": "R2-D2",
@@ -1659,8 +1659,8 @@
             "modify":false,
             "slot": "Crew",
             "faction": ["Rebel_Alliance"],
-            "effect_FRA": "Pendant la phase de système, vous pouvez choisir un vaisseau allié à portée 0–3. Ce vaisseau gagne 1 marqueur de calcul et 1 marqueur de stress.<br>Ajoute les actions <img class='inline-img' src='img/Cc W.png'>-><img class='inline-img' src='img/Ja W.png'>",
-            "effect_ENG": "During System Phase, you may choose a friendly ship at range 0-3. This ship receives 1 calculate token and 1 stress token.<br>Adds the <img class='inline-img' src='img/Cc W.png'>-><img class='inline-img' src='img/Ja W.png'> actions.",
+            "effect_FRA": "Pendant la phase de système, vous pouvez choisir un vaisseau allié à portée 0–3. Ce vaisseau gagne 1 marqueur de calcul et 1 marqueur de stress.<br>Ajoute les actions <img class='inline-img' src='img/Cc W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Ja W.png'>",
+            "effect_ENG": "During System Phase, you may choose a friendly ship at range 0-3. This ship receives 1 calculate token and 1 stress token.<br>Adds the <img class='inline-img' src='img/Cc W.png'><img class='inline-img' src='img/fleche.png'><img class='inline-img' src='img/Ja W.png'> actions.",
             "max_per_squad": 1,
             "add_Data": [0],
             "force": 0,
@@ -2174,9 +2174,9 @@
             "slot": "Gunner",
             "points": 6,
             "max_per_squad": 1,
-            "effect_ENG": "  <img class='inline-img' src='img/chargeplus.png'> After you attack, you may spend 2<img class='inline-img' src='img/charge.png'> to perform a bonus attack from a different firing arc. You may upgrade 1 of your results.",
+            "effect_ENG": "After you attack, you may spend 2<img class='inline-img' src='img/charge.png'> to perform a bonus attack from a different firing arc. You may upgrade 1 of your results.",
             "faction": ["Pirates_and_Smugglers"],
-            "effect_FRA": "  <img class='inline-img' src='img/chargeplus.png'> Après avoir effectué une attaque, vous pouvez dépenser 2<img class='inline-img' src='img/charge.png'> pour effectuer une attaque bonus depuis un arc de tir qui n’a pas encore été utilisé ce tour. Vous pouvez améliorer l'un de vos résultats.",
+            "effect_FRA": "Après avoir effectué une attaque, vous pouvez dépenser 2<img class='inline-img' src='img/charge.png'> pour effectuer une attaque bonus depuis un arc de tir qui n’a pas encore été utilisé ce tour. Vous pouvez améliorer l'un de vos résultats.",
             "add_Data": [0],
             "force": 0,
             "charge": [2,"yellow","+"]
@@ -2304,7 +2304,7 @@
         "name_ENG": "Smuggling Compartment",
         "id": 133,
         "max_per_squad": 1,
-        "available": true,
+        "available": false,
         "modify": true,
         "slot": "Modification",
         "add_Data": [0],
@@ -2313,11 +2313,12 @@
         "points": 1,
         "effect_FRA": "Ajoute un emplacement 'Illicit'",
         "effect_ENG": "Add an 'Illicit' slot",
-        "faction": ["Hutt_Cartel","First_Order_Specialists","Black_Sun","Pirates_and_Smugglers","Phoenix_Cell","Crime_Syndicates","Partisans"],
+        "faction": ["Hutt_Cartel","First_Order_Specialists","Black_Sun","Pirates_and_Smugglers","Phoenix_Cell","Crime_Syndicates","Partisans","Rebel_Alliance"],
         "modifier_func":[
             ["add_slots","Illicit"],
             ["may_remove_slots","Illicit"]
-        ]
+        ],
+        "restrictions": [1,"base", "Medium", "Large"]
     },
         {
             "name_FRA": "*Roublard",
@@ -2363,7 +2364,7 @@
             "available": true,
             "modify": false,
             "slot": "Torpedo",
-            "points": 5,
+            "points": 3,
             "effect_ENG": " 4<img class='inline-img' src='img/bulls.png'> range 2, Spend 1<img class='inline-img' src='img/charge.png'>. Modify 1 <img class='inline-img' src='img/hit.png'> result into a <img class='inline-img' src='img/crit.png'> result. Receive a disarm token.",
             "faction": "",
             "effect_FRA": " 4<img class='inline-img' src='img/bulls.png'> portée 2, Dépensez 1 <img class='inline-img' src='img/charge.png'>. Changez 1 résultat <img class='inline-img' src='img/hit.png'> en un résultat <img class='inline-img' src='img/crit.png'>. Gagnez un jeton désarmement.",
@@ -2385,10 +2386,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Payload.png'> and <img class='inline-img' src='img/Crew.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Payload.png'> and <img class='inline-img' src='img/Crew.png'> slot. Remove a <img class='inline-img' src='img/Illicit.png'> slot.",
             "faction": ["Agents_of_Chaos","Bounty_Hunters_Guild"],
             "ship": "Rogue-class Starfighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Payload.png'> et <img class='inline-img' src='img/Crew.png'>."
+            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Payload.png'> et <img class='inline-img' src='img/Crew.png'>. Retire un emplacement <img class='inline-img' src='img/Illicit.png'>."
             
         },
         {
@@ -2403,10 +2404,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Gunner.png'> and <img class='inline-img' src='img/Cannon.png'> slot. Remove a <img class='inline-img' src='img/Illicit.png'> slot.",
+            "effect_ENG": "You may have a Z-95 docked with you.",
             "faction": ["Bounty_Hunters_Guild"],
             "ship": "YV-666 Light Freighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>. Retire un emplacement <img class='inline-img' src='img/Illicit.png'>."
+            "effect_FRA": "Vous pouvez arrimer un Z-95."
 
         },
         {
@@ -2421,10 +2422,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>, <img class='inline-img' src='img/Illicit.png'> slot.",
+            "effect_ENG": "Upgrade the <img class='inline-img' src='img/Torpedo.png'> into a 'Weapon' slot. Add a <img class='inline-img' src='img/Illicit.png'> slot.",
             "faction": ["Bounty_Hunters_Guild","Agents_of_Chaos","Pirates_and_Smugglers"],
             "ship": "Firespray-class Patrol Craft",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Gunner.png'>, <img class='inline-img' src='img/Cannon.png'>, <img class='inline-img' src='img/Illicit.png'>."
+            "effect_FRA": "Améliore l'emplacement <img class='inline-img' src='img/Torpedo.png'> en emplacement 'Weapon'. Ajoute un emplacement <img class='inline-img' src='img/Illicit.png'>."
         },
         {
             "name_FRA": "Andrasta",
@@ -2507,10 +2508,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 8,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Calculator.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Calculator.png'> slot.",
             "faction": ["Bounty_Hunters_Guild"],
             "ship": "Aggressor Assault Fighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Calculator.png'> et retire un emplacement <img class='inline-img' src='img/Modification.png'>."
+            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Calculator.png'>."
         },
         {
             "name_FRA": "N1 de Din Djarin",
@@ -2559,10 +2560,10 @@
             "charge": [0],
             "points": 0,
             "max_per_squad": 1,
-            "effect_ENG": "Add a <img class='inline-img' src='img/Illicit.png'> and <img class='inline-img' src='img/Cannon.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
+            "effect_ENG": "Add a <img class='inline-img' src='img/Sensor.png'> Sensor Jammer upgrade, and add a <img class='inline-img' src='img/Illicit.png'> slot. Remove a <img class='inline-img' src='img/Modification.png'> slot.",
             "faction": ["Rebel_Alliance","Pirates_and_Smugglers"],
             "ship": "HWK-290 Light Freighter",
-            "effect_FRA": "Ajoute un emplacement <img class='inline-img' src='img/Illicit.png'> et <img class='inline-img' src='img/Cannon.png'>. Retire un emplacement <img class='inline-img' src='img/Modification.png'>."
+            "effect_FRA": "Ajoute une amélioration <img class='inline-img' src='img/Sensor.png'> Brouilleur de Senseurs, et ajoutez un emplacement <img class='inline-img' src='img/Illicit.png'>. Retire un emplacement <img class='inline-img' src='img/Modification.png'>."
         },
         {
             "name_FRA": "Simulateur de Trajectoire",
@@ -2805,12 +2806,12 @@
             "add_Data": [0],
             "force": 0,
             "charge": [1,"yellow","0"],
-            "points": 2,
-            "attack": ["F", 3],
+            "points": 1,
+            "attack": ["F", 2],
             "range": [2,3],
             "faction": ["Trade_Federation","Agents_of_Chaos","Separatist_Government"],
-            "effect_FRA": " Attaque <img class='inline-img' src='img/Cc W.png'> : 3<img class='inline-img' src='img/attackF.png'> Portée 2-3 : dépensez 1 <img class='inline-img' src='img/charge.png'>. Tant que vous effectuez cette attaque, vous pouvez dépenser 1 marqueur de calcul pour changer 1 résultat <img class='inline-img' src='img/Fo W.png'> en un résultat <img class='inline-img' src='img/crit.png'>.<br>Action : récupérez la <img class='inline-img' src='img/charge.png'>.",
-            "effect_ENG": " Attack <img class='inline-img' src='img/Cc W.png'> : 3<img class='inline-img' src='img/attackF.png'> Range 2-3 : spend 1<img class='inline-img' src='img/charge.png'>. During this attack, you may spend 1 calculate token to modify 1 <img class='inline-img' src='img/Fo W.png'> result into a <img class='inline-img' src='img/crit.png'> result.<br>ACTION : recover the <img class='inline-img' src='img/charge.png'>."
+            "effect_FRA": " Attaque <img class='inline-img' src='img/Cc W.png'> : 2<img class='inline-img' src='img/attackF.png'> Portée 2-3 : dépensez 1 <img class='inline-img' src='img/charge.png'>. Tant que vous effectuez cette attaque, vous pouvez dépenser 1 marqueur de calcul pour changer 1 résultat <img class='inline-img' src='img/Fo W.png'> en un résultat <img class='inline-img' src='img/crit.png'>.<br>ACTION : récupérez la <img class='inline-img' src='img/charge.png'>.",
+            "effect_ENG": " Attack <img class='inline-img' src='img/Cc W.png'> : 2<img class='inline-img' src='img/attackF.png'> Range 2-3 : spend 1<img class='inline-img' src='img/charge.png'>. During this attack, you may spend 1 calculate token to modify 1 <img class='inline-img' src='img/Fo W.png'> result into a <img class='inline-img' src='img/crit.png'> result.<br>ACTION : recover the <img class='inline-img' src='img/charge.png'>."
         },
         {
             "name_FRA": "Calculs Indépendants",
@@ -3328,7 +3329,7 @@
             "effect_FRA": "Mise en place : Assignez la condition 'Proie' à un vaisseau. A la fin de la phase d'activation, si vous êtes à portée 0-1 du vaisseau avec la condition 'Proie', il gagne 1 jeton épuisement et 1 jeton contrainte.",
             "effect_ENG": "SETUP : assign the 'Prey' condition to a ship. At the end of activation phase, if you are at range 0-1 of the ship with the prey condition, it gains 1 deplete and 1 strain token.",
             "modifier_func": [
-                ["add_slot","Condition"],
+                ["add_slots","Condition"],
                 ["auto_equip","Condition",370],
                 ["may_remove_slots","Condition"]
             ]
@@ -3867,8 +3868,8 @@
     "slot": "Talent-piloting",
     "points": 0,
     "talent_points": 2,
-    "effect_FRA": "<img class='inline-img' src='img/chargeplus.png'>Lorsque vous défendez contre une attaque à portée 3 ou contre une attaque de <img class='inline-img' src='img/Tarc.png'>, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour améliorer un dé de défense.",
-    "effect_ENG": "<img class='inline-img' src='img/chargeplus.png'> While you defend against an attack at range 3 or against a <img class='inline-img' src='img/Tarc.png'> attack, you may spend 1 <img class='inline-img' src='img/charge.png'> to upgrade a defense die.",
+    "effect_FRA": "Lorsque vous défendez contre une attaque à portée 3 ou contre une attaque de <img class='inline-img' src='img/Tarc.png'>, vous pouvez dépenser 1<img class='inline-img' src='img/charge.png'> pour améliorer un dé de défense.",
+    "effect_ENG": "While you defend against an attack at range 3 or against a <img class='inline-img' src='img/Tarc.png'> attack, you may spend 1 <img class='inline-img' src='img/charge.png'> to upgrade a defense die.",
     "faction": "",
     "add_Data": [0],
     "force": 0,
@@ -4528,7 +4529,7 @@
              "slot": "Astromech",
              "add_Data": [0],
              "force": 0,
-             "charge": [3,"yellow","0"],
+             "charge": [2,"yellow","0"],
              "points":3,
              "effect_FRA": "Tant que vous effectuez une attaque, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour changer 1 résultat <img class='inline-img' src='img/hit.png'> en un résultat <img class='inline-img' src='img/crit.png'>.",
              "effect_ENG": "While you perform an attack, you may spend 1 <img class='inline-img' src='img/charge.png'> to change 1 <img class='inline-img' src='img/hit.png'> result to a <img class='inline-img' src='img/crit.png'> result.",
@@ -6690,7 +6691,25 @@
             "effect_FRA": "",
             "effect_ENG": "",
             "faction": ["Agents_of_Chaos","Jedi_Order"]
-        }
+        },
+        {
+          "name_FRA": "Canon Blaster",
+          "name_ENG": "Blaster Cannon",
+          "id": 381,
+          "max_per_squad": 8,
+          "available": true,
+          "modify": false,
+          "slot": "Weapon",
+          "add_Data": [0],
+          "force": 0,
+          "charge": [0],
+          "points": 2,
+          "attack": ["F",2],
+          "range": [1,3],
+          "effect_FRA": "2<img class='inline-img' src='img/attackF.png'> portée 1-3",
+          "effect_ENG": "2<img class='inline-img' src='img/attackF.png'> Range 1-3",
+          "faction": ""
+      }
         
 
 

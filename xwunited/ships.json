@@ -108,7 +108,7 @@
                 ],
                 "nbrmaneuvers": 17,
                 "base": "large",
-                "slots": ["Crew", "Gunner", "Modification","Modification","Calculator"]
+                "slots": ["Crew", "Crew", "Gunner", "Modification","Modification","Calculator"]
             },
             {
             
@@ -241,7 +241,7 @@
                     [ 0, 0, 2, 0, 0]
                 ],
                 "base": "small",
-                "slots": ["Crew", "Turret", "Illicit"]
+                "slots": ["Crew", "Turret", "Modification"]
             },
             {
             
@@ -582,7 +582,7 @@
                     [ 0, 1, 1, 1, 0, 0, 3, 3 ],
                     [ 0, 0, 2, 0, 0, 3, 0, 0 ]
                 ],
-                "slots": ["Sensor", "Cannon", "Cannon"]
+                "slots": ["Sensor", "Cannon", "Cannon", "Payload"]
             },
             {
         
@@ -1095,9 +1095,9 @@
                 "chassis": [68],
                 "actions": [
                     [0,"Fo W"],
-                    [0,"Lo W"],
-                    [0,"Sl W"],
-                    [0,"Un R"]
+                    [0,"Lo W","Un R"],
+                    [1,"Sl W","Un R"]
+                   
                     
                 ],
                 "maneuvers": [
@@ -2592,7 +2592,9 @@
                 "shields": 2,
                 "chassis": [56],
                 "actions": [
-                    
+                    [0,"Fo W"],               
+                    [0,"Ev W"],               
+                    [0,"Sl W"]
                 ],
                 "maneuvers": [
                     [ 0, 0, 0, 0, 0, 0, 0, 0],
@@ -2633,7 +2635,7 @@
             	"name": "Oubliette Class Transport",
                 "factions": [ "First_Order_Specialists" ],
                 "id": 94,
-                "attack": [["T",3]],
+                "attack": [["DT",2]],
                 "agility": 0,
                 "base": "large",
                 "hull": 12,
@@ -2642,8 +2644,7 @@
                 "actions": [
                     [1,"Fo W","Ra R"],
                     [0,"Re W"],
-                    [0,"Lo W","Ra R"],
-                    [0,"Ja F"]
+                    [1,"Lo W","Ra R"]
                     
                 ],
                 "maneuvers": [
@@ -2654,7 +2655,7 @@
                     [ 0, 0, 0, 0, 0]
                     
                 ],
-                "slots": ["Crew","Gunner","Gunner","Cannon","Modification"]
+                "slots": ["Title","Crew","Gunner","Cannon","Modification","Tech"]
             },
             {
             	"name": "Omicron Class Shuttle",
@@ -2853,10 +2854,10 @@
                 ],
                 "maneuvers": [
                     [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-                    [ 2, 2, 0, 2, 2, 0, 0, 0, 0, 0],
-                    [ 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+                    [ 2, 0, 3, 0, 2, 0, 0, 0, 0, 0],
+                    [ 1, 2, 1, 2, 1, 0, 0, 0, 0, 0],
                     [ 2, 0, 1, 0, 2, 0, 0, 0, 3, 3],
-                    [ 0, 0, 2, 0, 0, 0, 0, 0, 0, 0]
+                    [ 0, 0, 2, 0, 0, 3, 0, 0, 0, 0]
                     
                 ],
                 "slots": ["Torpedo","Calculator","Modification"]
@@ -3025,33 +3026,12 @@
                  ],
                  "slots": ["Calculator","Crew","Crew","Modification"]
              },
-              {
-          
-                 "name": "Logistic Supply",
-                 "factions": ["Rebel_Alliance","Partisans","Phoenix_Cell","Imperial_Academy","ISB","Imperial_Elite_Squadrons","Pirates_and_Smugglers","Bounty_Hunters_Guild","Hutt_Cartel","Jedi_Order","Clone_Army","Naboo_Defense_Force","Trade_Federation","Separatist_Government","Agents_of_Chaos","First_Order_Vanguard","First_Order_Specialists","Imperial_Remnants","New_Republic_Patrol","Colossus","Heroes_of_the_Resistance","Mandalorian_Clans","Crime_Syndicates","Black_Sun"],
-                 "id": 109,
-                 "attack": [["0",0]],
-                 "agility": 0,
-                 "hull": 1,
-                 "shields": 0,
-                 "base": "remote",
-                 "chassis": [69],
-                 "actions": [
-                      ],
-                 "maneuvers": [
-                     [ 0, 0, 0, 0, 0, 0],
-                     [ 0, 0, 0, 0, 0, 0],
-                     [ 0, 0, 0, 0, 0, 0],
-                     [ 0, 0, 0, 0, 0, 0]
-                     
-                 ],
-                 "slots": []
-             },
+           
            {
           
                  "name": "YV-865 Aurore-Class Freighter",
                  "factions": ["Partisans","Agents_of_Chaos"],
-                 "id": 110,
+                 "id": 109,
                  "attack": [["F",2],["T",1]],
                  "agility": 0,
                  "hull": 9,
@@ -3077,7 +3057,7 @@
             	"name": "Mankvim-814 Light Interceptor",
                 "name_ENG": "Mankvim-814 Light Interceptor",
                 "factions": [ "Separatist_Government" ],
-                "id": 111,
+                "id": 110,
                 "attack": [["F",2]],
                 "agility": 3,
                 "base": "small",

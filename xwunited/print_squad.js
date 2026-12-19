@@ -1,4 +1,7 @@
+let pilotx = [];
+let remotex = [];
 let pilotdata = [[],[],[],[],[],[],[],[]];
+let remotedata = [[],[],[],[],[],[],[],[]];
 let indexes = [];
 let hash2 = '';
 let hash = "";
@@ -89,8 +92,9 @@ let requestURLchassis = "https://raw.githubusercontent.com/Immelman51/xwunited/m
 let requestURLpilots = "https://raw.githubusercontent.com/Immelman51/xwunited/main/pilots.json";
 let requestURLupgrades = "https://raw.githubusercontent.com/Immelman51/xwunited/main/upgrades.json";
 let requestURLleaders = "https://raw.githubusercontent.com/Immelman51/xwunited/main/leaders.json";
+let requestURLremotes = "https://raw.githubusercontent.com/Immelman51/xwunited/main/remotes.json";
 
-let ships, chassis, pilots, upgrades, leaders;
+let ships, chassis, pilots, upgrades, leaders, remotes;
 
 async function fetchData(url) {
     let response = await fetch(url);
@@ -105,25 +109,28 @@ async function getIndexesFromHash() { // Function to get the indexes from the UR
     hash = window.location.hash.substring(1);
 
     // Split the hash into an array
-    indexes = hash.split(',');
+    indexes = hash.split(';');
 
-    //If there are any undefined values (for example no Pilot ID), we'll extract the value undefined from the array indexes
-    for (k=0 ; k<indexes.length-1 ; k++){
-        if(indexes[k]==='undefined'){
-            indexes.splice(k, 1);
-        }
-    }
+  
+    
 
-    return indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID","pilotID"....,language]
+    pilotx = indexes[1].split(',').filter(px => pilots[px.split('u')[0]] !== undefined); // on ignore les pilotes vides/invalides (ex: "undefined")
+    //pilotx=["pilotID+u+upgrade1ID+u+upgrade2ID","pilotID",....];
+    remotex = indexes[2] ? indexes[2].split('r') : [];
+    indexes; // The array 'indexes' contains ! ["leaderID","pilotID+u+upgrade1ID+u+upgrade2ID,pilotID"....,"remote1ID+r+remote1Qty+...";language]
 }
 
 async function getPilotData(x){ //we take indexes[x], and we are going to extract all datas from pilot x
-    const pilotx = indexes[x].split('u');
     
-    pilotdata[x] = pilotx;
+    stringpx = pilotx[x];
+    pilotdata[x] = stringpx.split('u');
 }
 
-
+async function getRemoteData(x) {
+    const xr = 2 * x;
+    remotedata[x]= [remotex[xr],remotex[xr+1]];
+}
+    
 
 
 
@@ -131,9 +138,9 @@ async function getPilotData(x){ //we take indexes[x], and we are going to extrac
 async function testListValidity() {
     //Test if the pilots talent slots exceed the skill of the pilot (TAL)
     let totalcostvalue = 0;
-    for (k=1;k<indexes.length-1;k++){ //we don't take in account the leader (index 0) and the language (last index)
+    let logisticTotalValue = 0;
+    for (k=0;k<pilotx.length;k++){
         let talentTotalValue = 0;
-        let logisticTotalValue = 0;
         getPilotData(k);
         //Test if the cost of all ships exceed 30, the limit for a squad
         const pid = pilotdata[k][0];
@@ -158,17 +165,28 @@ async function testListValidity() {
                 break;
         }
 
-        if (logisticTotalValue > leaders[indexes[0]]["logistic"]){
-            listValidity=false;
-            return;
-        }
+        
         if (talentTotalValue > pilots[pid]["skill"]){
             listValidity=false;
             return;
         }
+        }
     }
+    
+    for (k=0;k<remotex.length;k++) {
+        const rid = remotex[k];
+        const rqty = remotex[k+1];
+        totalcostvalue += remotes[rid]["points"] * rqty ;
+        logisticTotalValue = logisticTotalValue + remotes[rid]["logistic"] * rqty ;
+        k++;
+
     }
-     if(totalcostvalue>50){
+    
+    if (logisticTotalValue > leaders[indexes[0]]["logistic"]){
+        listValidity=false;
+        return;
+    }
+    if(totalcostvalue>50){
         listValidity=false;
         return;
         }
@@ -203,7 +221,6 @@ for(i=0; i<3; i++){
 
 leaderAbility.innerHTML = leaders[lID]['leaderability_'+language];
 const nbrOfLeaderCharges = leaders[lID]['charge'][0];
-console.log(nbrOfLeaderCharges);
 
     switch (leaders[lID]['charge'][1]) {
     case "red" : cheminsImagesLeader.push("img/chargestatRed.png");
@@ -309,6 +326,7 @@ function displayPilotActions(x){
 
 function displayPilot(x){
     const imgPilot = document.getElementById('pilot'+(x)); //x because the pilots begins after indexes 2. Example indexes 2, we have pilot number 1 (in the html page)
+   
     const pilotSkill = document.getElementById('pskill'+(x));
     const pilotFaction = document.getElementById('plogo'+(x));
     const pilotName = document.getElementById('name'+(x));
@@ -392,7 +410,7 @@ function displayPilot(x){
       }
         
        
-        switch(pilots[pid]['charge'][1]){
+        switch(pilots[pid]['charge'][2]){
             case "+" :
                 newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
                 newchargeEvolution.setAttribute("class","recurring");
@@ -413,14 +431,6 @@ function displayPilot(x){
             break;
         }
         
-        
-       
-
-    
-   
-    
-   
-    
      
     for(f=0 ; f<pilots[pid]['force'] ; f++){ //We are going to display as many force pictures as the charge value of the pilot
         
@@ -639,6 +649,94 @@ function displayPilot(x){
     }
 }
 
+async function displayRemote(x) {
+    const imgRemote = document.getElementById('remote'+(x));
+    const remoteSkill = document.getElementById('rskill'+(x));
+    const remoteName = document.getElementById('nameremote'+(x));
+    const remoteCost = document.getElementById('costr'+(x));
+    const remoteStat = document.getElementById('statr'+(x));
+    const remoteAbility = document.getElementById('abilityr'+(x));
+    const remoteChassis = document.getElementById('chassis_r'+x);
+    
+    
+    getRemoteData(x);
+    const rid = remotedata[x][0]; //We store the PilotID we got from indexes and stored into pilotdata thanks with pilotdata()
+    const rqty = remotedata[x][1];
+    //let's display the remote png
+    newimage = document.createElement('div');
+    newimage.setAttribute('class','pilotImg');
+    newimage.setAttribute('style', "background-image: url('img/remotes/"+rid+".png');");
+    cheminsImagesPilot.push(`img/remotes/${rid}.png`);
+    imgRemote.appendChild(newimage);
+
+
+    remoteSkill.textContent = remotes[rid]['skill'];
+    remoteAbility.innerHTML = remotes[rid]['ability_'+language];
+    remoteCost.textContent = remotes[rid]['points'] + '*' + rqty;
+    remoteName.textContent = remotes[rid]['name_'+language];
+    remoteChassis.innerHTML = chassis[remotes[rid]['chassis']]['effect1_'+language];
+    
+    for(j=0; j<remotes[rid]['charge'][0];j++){ //remote charges : We are going to display as many charge pictures as needed
+        
+        newcharge = document.createElement('img');
+        newcharge.setAttribute("class","chargeforceimg");
+        switch (remotes[rid]['charge'][1]) {
+            case "yellow" :
+                newcharge.setAttribute("src","img/chargestat.png");
+                break;
+            case "red" :
+                newcharge.setAttribute("src","img/chargestatRed.png");
+                break;
+            default :
+                break;
+        }
+        remoteAbility.appendChild(newcharge);
+      }
+        
+       
+        switch(remotes[rid]['charge'][2]){
+            case "+" :
+                newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
+                newchargeEvolution.setAttribute("class","recurring");
+                newchargeEvolution.setAttribute("src","img/chargeplus.png");
+                
+
+                remoteAbility.appendChild(newchargeEvolution);
+                break;
+            case "-" :
+                newchargeEvolution = document.createElement('img'); // the index 1 of the charge tables indicates if it's recurring or not. We have to display it, and there's a png for every case.
+                newchargeEvolution.setAttribute("class","recurring");
+                newchargeEvolution.setAttribute("src","img/chargeminus.png");
+            
+
+                remoteAbility.appendChild(newchargeEvolution);
+                break;
+            default :
+            break;
+        }
+    
+    //remote stats
+    for (j=0;j<remotes[rid]["stats"].length;j++){
+        switch(remotes[rid]["stats"][j][0]){
+                case "At" :
+                remoteStat.innerHTML += '<div><span class="attack">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/attackF.png" class="logo"/></div>' ;
+                break;
+                case "Ag" :
+                remoteStat.innerHTML += '<div><span class="agility">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/agility.png" class="logo"/></div>' ;
+                break;
+                case "Hu" :
+                remoteStat.innerHTML += '<div><span class="hull">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/hull.png" class="logo"/></div>' ;
+                break;
+                case "Sh" :
+                remoteStat.innerHTML += '<div><span class="shield">' + remotes[rid]["stats"][j][1] + '</span> <img src="img/shield.png" class="logo"/></div>' ;
+                break;
+                default :
+                break;
+        }
+    }
+    
+}
+
 async function executeFunctions(){ //on crée une fonction asynchrone pour que tout se lance dans l'ordre
     console.log(ships);
     console.log(chassis);
@@ -650,11 +748,19 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
     language = indexes[indexes.length - 1]; //the language is the last element of indexes array
     await displayLeader();
     
-    for(k=1; k<indexes.length-1; k++){
+    for(k=0; k<pilotx.length; k++){
             await displayPilot(k);
-         
-        
         }
+    for(k=0; k<remotex.length/2; k++){
+        await displayRemote(k);
+    }
+    // On supprime seulement les blocs de pilotes inutilisés, APRÈS l'affichage
+    for (k=pilotx.length ; k<8 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
+       await removeElementsByClass(k);
+    }
+    for (k=remotex.length/2; k<8 ; k++) {
+       await removeElementsByClass('r'+k);
+    }
     addBaseAndDialsToPrint();
     
     }
@@ -672,16 +778,16 @@ async function executeFunctions(){ //on crée une fonction asynchrone pour que t
         pilots = await fetchData(requestURLpilots);
         upgrades = await fetchData(requestURLupgrades);
         leaders = await fetchData(requestURLleaders);
+        remotes = await fetchData(requestURLremotes);
+        
            
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////
     
-        executeFunctions(); // on execute la fonction ultime!!!!!!!!!
-        for (k=indexes.length-1 ; k<9 ; k++ ){ //on va supprimer les éléments des pilotes qui n'ont pas été sélectionnés
-            removeElementsByClass(k);
-        }
+        await executeFunctions(); // on execute la fonction ultime!!!!!!!!!
+        
         
         
     } catch (error) {
@@ -706,7 +812,7 @@ const printform = document.getElementById('printform');
 function addBaseAndDialsToPrint() {
     
     console.log('function addBaseAndDialsToPrint');
-    for (i=1 ; i<indexes.length-1 ; i++) {
+    for (i=0 ; i<pilotx.length ; i++) {
         let divInput = document.createElement('div');
         let baseInput = document.createElement('input');
         baseInput.setAttribute('id','baseInput'+i);
@@ -722,7 +828,7 @@ function addBaseAndDialsToPrint() {
     }
 
 
-    for (i=1 ; i<indexes.length-1 ; i++) {
+    for (i=0 ; i<pilotx.length ; i++) {
         let divInput = document.createElement('div');
         let dialInput = document.createElement('input');
         dialInput.setAttribute('id','dialInput'+i);
@@ -764,11 +870,11 @@ printBtn.addEventListener('click', () => {
         elementsToPrintArray[1]=true;
     }else{elementsToPrintArray[1]=false;}
     
-    for (i=2 ; i<indexes.length-1 ; i++){
+    for (i=0 ; i<pilotx.length ; i++){
         const base = document.getElementById('baseInput'+i);
         if (base.checked) {
-            elementsToPrintArray[2][i-1].push(base.value) //the value of the checkbox is equal to the ID of the pilot. Objective, elementsToPrintArray[3] will be : [[shipId1,"large"],[shipId2,"small"],[shipId3,"medium"],[],[],[],[],[]]
-            elementsToPrintArray[2][i-1].push(ships[pilots[pilotdata[i][0]]['shipId']]['base'])
+            elementsToPrintArray[2][i].push(base.value) //the value of the checkbox is equal to the ID of the pilot. Objective, elementsToPrintArray[3] will be : [[shipId1,"large"],[shipId2,"small"],[shipId3,"medium"],[],[],[],[],[]]
+            elementsToPrintArray[2][i].push(ships[pilots[pilotdata[i][0]]['shipId']]['base'])
         }
         
         
@@ -812,8 +918,8 @@ function addHTMLandCSSforDialsAndBases() {
     const upgradeContainer = document.getElementById('upgrade-container');
     upgradeContainer.innerHTML = ""; //we re-initialize this div in case you click several time on print. (without this it's going to write again the upgrades descriptions.
     if (elementsToPrintArray[1]===true){
-        for (j=1 ; j<indexes.length-1 ; j++){
-            if(indexes[j].length > 2){ //if the length is >2, it means that there's at least 1 upgrade equipped (pilotID + u + upgradeID = min length 3)
+        for (j=0 ; j<pilotx.length; j++){
+            if(pilotx[j].length > 2){ //if the length is >2, it means that there's at least 1 upgrade equipped (pilotID + u + upgradeID = min length 3)
                 newpilot = document.createElement('div');
                 newpilot.setAttribute('class','pilot');
                 newpilot.innerHTML = "<font size='13'>"+pilots[pilotdata[j][0]]['name_'+language]+"</font><br>";

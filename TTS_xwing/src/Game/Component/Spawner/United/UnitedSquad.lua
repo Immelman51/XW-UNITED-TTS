@@ -2,8 +2,10 @@
 -- de spawn pour Spawner.lua.
 --
 -- Format du code (produit par scriptship.js / hasher()) :
---   leaderID,pilotIDuUpgIDuUpgID,pilotID,...,LANGUE
--- ex. "1,155u200u12,4u0,FRA"
+--   leaderID;pilotIDuUpgIDuUpgID,pilotID,...;remoteIDrQtérremoteIDrQté;LANGUE
+-- ex. "1;155u200u12,4u0;3r2r0r1;FRA" (la partie remotes peut être vide)
+-- L'ancien format, sans remotes, reste accepté :
+--   leaderID,pilotIDuUpgIDuUpgID,pilotID,...,LANGUE   ex. "1,155u200u12,4u0,FRA"
 -- Le lien de la page d'impression (print_squad.html?#...) est aussi accepté.
 
 local UnitedMapping = require("Game.Component.Spawner.United.UnitedMapping")
@@ -94,6 +96,21 @@ local function split(s, sep)
         table.insert(out, part)
     end
     return out
+end
+
+-- Découpe exacte (séparateur littéral, champs vides conservés) :
+-- "a;;b" -> { "a", "", "b" }
+local function splitExact(s, sep)
+    local out, pos = {}, 1
+    while true do
+        local stop = string.find(s, sep, pos, true)
+        if stop == nil then
+            table.insert(out, string.sub(s, pos))
+            return out
+        end
+        table.insert(out, string.sub(s, pos, stop - 1))
+        pos = stop + #sep
+    end
 end
 
 local function deepcopy(value)
@@ -189,7 +206,8 @@ end
 -- Lecture du code d'escadron
 ---------------------------------------------------------------------------
 
--- Retourne { leaderId, lang, ships = { { pilotId, upgrades = {ids} } } }
+-- Retourne { leaderId, lang, ships = { { pilotId, upgrades = {ids} } },
+--           remotes = { { remoteId, quantity } } }
 -- ou nil, message d'erreur.
 function UnitedSquad.parseCode(code)
     code = trim(code)
@@ -202,35 +220,64 @@ function UnitedSquad.parseCode(code)
     end
     code = code:gsub("%s", "")
 
-    local parts = {}
-    for _, part in ipairs(split(code, ",")) do
-        if part ~= "" and part ~= "undefined" then
-            table.insert(parts, part)
+    local result = { lang = DEFAULT_LANG, ships = {}, remotes = {} }
+    local leaderPart, shipParts, remotePart
+
+    if code:find(";", 1, true) then
+        -- Format actuel : leader;pilotes;remotes;LANGUE
+        local sections = splitExact(code, ";")
+        leaderPart = sections[1] or ""
+        shipParts = {}
+        for _, part in ipairs(split(sections[2] or "", ",")) do
+            if part ~= "" and part ~= "undefined" then
+                table.insert(shipParts, part)
+            end
         end
+        remotePart = sections[3] or ""
+        local last = sections[#sections] or ""
+        if #sections >= 3 and last:match("^%a+$") then
+            result.lang = string.upper(last)
+            -- Pas de remotes, mais la langue en 3e position (leader;pilotes;LANGUE)
+            if #sections == 3 then
+                remotePart = ""
+            end
+        end
+    else
+        -- Ancien format : leader,pilote,pilote,...,LANGUE
+        local parts = {}
+        for _, part in ipairs(split(code, ",")) do
+            if part ~= "" and part ~= "undefined" then
+                table.insert(parts, part)
+            end
+        end
+        local last = parts[#parts]
+        if last and last:match("^%a+$") then
+            result.lang = string.upper(last)
+            table.remove(parts)
+        end
+        leaderPart = parts[1] or ""
+        shipParts = {}
+        for i = 2, #parts do
+            table.insert(shipParts, parts[i])
+        end
+        remotePart = ""
     end
-    if #parts < 2 then
+
+    if leaderPart == "" then
         return nil, "code incomplet : il faut au moins un leader et un pilote"
     end
-
-    local result = { lang = DEFAULT_LANG, ships = {} }
-    local last = parts[#parts]
-    if last:match("^%a+$") then
-        result.lang = string.upper(last)
-        table.remove(parts)
-    end
-
-    result.leaderId = tonumber(parts[1])
+    result.leaderId = tonumber(leaderPart)
     if result.leaderId == nil then
-        return nil, "identifiant de leader invalide : " .. parts[1]
+        return nil, "identifiant de leader invalide : " .. leaderPart
     end
 
-    for i = 2, #parts do
+    for _, part in ipairs(shipParts) do
         local ids = {}
-        for _, id in ipairs(split(parts[i], "u")) do
+        for _, id in ipairs(split(part, "u")) do
             if id ~= "" and id ~= "undefined" then
                 local number = tonumber(id)
                 if number == nil then
-                    return nil, "identifiant invalide dans « " .. parts[i] .. " »"
+                    return nil, "identifiant invalide dans « " .. part .. " »"
                 end
                 table.insert(ids, number)
             end
@@ -245,6 +292,31 @@ function UnitedSquad.parseCode(code)
     end
     if #result.ships == 0 then
         return nil, "aucun pilote dans le code"
+    end
+
+    -- Remotes : identifiant et quantité alternés, séparés par des "r".
+    -- Un même type présent deux fois voit ses quantités additionnées.
+    local values = {}
+    for _, value in ipairs(split(remotePart, "r")) do
+        if value ~= "" and value ~= "undefined" then
+            table.insert(values, value)
+        end
+    end
+    local byId = {}
+    for i = 1, #values - 1, 2 do
+        local remoteId = tonumber(values[i])
+        local quantity = tonumber(values[i + 1])
+        if remoteId == nil or quantity == nil then
+            return nil, "remote invalide dans « " .. remotePart .. " »"
+        end
+        if quantity > 0 then
+            if byId[remoteId] then
+                byId[remoteId].quantity = byId[remoteId].quantity + quantity
+            else
+                byId[remoteId] = { remoteId = remoteId, quantity = quantity }
+                table.insert(result.remotes, byId[remoteId])
+            end
+        end
     end
     return result
 end
@@ -1024,6 +1096,100 @@ local function attackText(ship)
     return table.concat(parts, " / ")
 end
 
+---------------------------------------------------------------------------
+-- Engins distants (remotes)
+---------------------------------------------------------------------------
+
+-- Code de caractéristique de remotes.json -> couleur et pictogramme
+local REMOTE_STATS = {
+    At = { color = "attack", image = "attackF.png" },
+    Ag = { color = "agility" },
+    Hu = { color = "hull" },
+    Sh = { color = "shields" },
+}
+
+-- Caractéristiques d'un remote (même présentation que celles des pilotes)
+local function remoteStatItems(remote, iconPx, valueSize)
+    local items = {}
+    for _, stat in ipairs(type(remote.stats) == "table" and remote.stats or {}) do
+        local info = type(stat) == "table" and REMOTE_STATS[tostring(stat[1])] or nil
+        if info then
+            if info.image then
+                table.insert(items, { image = imageUrl(info.image), w = iconPx, h = iconPx })
+                table.insert(items, { space = 4, glue = true })
+            end
+            table.insert(items, { text = tostring(stat[2]), size = valueSize,
+                color = UnitedSquad.STAT_COLORS[info.color], bold = true })
+            table.insert(items, { space = math.floor(valueSize * 0.7) })
+        end
+    end
+    table.remove(items) -- dernier espace
+    return items
+end
+
+local function remoteIconRows(remote, sizes)
+    local rows = {}
+    local items = remoteStatItems(remote, sizes.statIconPx, sizes.statSize)
+    if #items > 0 then
+        wrapRow(rows, math.max(sizes.statIconPx, sizes.statSize + 6), items, sizes.rowWidthPx, sizes.rowSlots)
+    end
+    return rows
+end
+
+-- Une seule fiche par type de remote, quelle que soit la quantité ; elle
+-- porte les charges de tous les exemplaires. Les pions ronds sont posés
+-- par le Spawner (UnitedRemotes).
+local function buildRemote(data, entry, lang, style, warnings)
+    local remote = data.remotes and data.remotes[entry.remoteId]
+    if remote == nil then
+        table.insert(warnings, "remote inconnu (id " .. tostring(entry.remoteId) .. ") ignoré")
+        return nil
+    end
+    local fr = lang ~= "ENG"
+    local name = localized(remote, "name", lang)
+    local quantity = entry.quantity
+    local skill = tonumber(remote.skill) or 0
+    local points = tonumber(remote.points) or 0
+    local count, recurring = chargeValue(remote.charge)
+    local chargeText = chargeLabel(count, recurring, lang)
+    local ability = UnitedSquad.cleanText(localized(remote, "ability", lang), lang)
+
+    local subtitle = (fr and "Engin distant" or "Remote") .. "  ·  " .. tostring(quantity) .. " × "
+        .. tostring(points) .. " pts"
+    local detail = { subtitle .. "  ·  " .. (fr and "Pilotage " or "Skill ") .. tostring(skill) }
+    if chargeText ~= "" then
+        table.insert(detail, chargeText .. (fr and " par exemplaire" or " each"))
+    end
+    if ability ~= "" then
+        table.insert(detail, "")
+        table.insert(detail, ability)
+    end
+    for _, line in ipairs(chassisLines(data, remote, lang)) do
+        table.insert(detail, "")
+        table.insert(detail, "<i>" .. line .. "</i>")
+    end
+
+    local title = name .. "  ×" .. tostring(quantity)
+    return {
+        remoteId = remote.id,
+        name = name,
+        image = UnitedMapping.REMOTE_IMAGES and UnitedMapping.REMOTE_IMAGES[tonumber(remote.id)] or nil,
+        quantity = quantity,
+        points = points * quantity,
+        fiche = UnitedSquad.fiche(title,
+            UnitedSquad.ficheTitle(tostring(skill) .. "  " .. title, style.accent, UnitedSquad.FICHE.pilotTitleSize)
+            .. "\n" .. subtitle, {
+                description = table.concat(detail, "\n"),
+                iconRows = remoteIconRows(remote, UnitedSquad.FICHE),
+                detailRows = remoteIconRows(remote, UnitedSquad.DETAIL),
+                tokenRow = true,
+                charge = count * quantity,
+                owner = name,
+                style = style,
+            }),
+    }
+end
+
 -- Transforme un code d'escadron en liste prête pour Global.newSpawner.
 -- shipDb : la table masterShipDB du mod (modèles 3D, textures, arcs...).
 -- Retourne fList, résumé, avertissements  — ou nil, erreur.
@@ -1258,6 +1424,16 @@ function UnitedSquad.build(code, data, shipDb)
     end
 
     fList.Faction = factionSkin
+
+    -- Engins distants : une fiche par type, un pion rond par exemplaire
+    fList.UnitedRemotes = {}
+    for _, entry in ipairs(squad.remotes) do
+        local remote = buildRemote(data, entry, lang, style, warnings)
+        if remote then
+            table.insert(fList.UnitedRemotes, remote)
+            fList.listCost = fList.listCost + remote.points
+        end
+    end
 
     local leaderCharge, leaderRecurring = chargeValue(leader.charge)
     local factions = {}

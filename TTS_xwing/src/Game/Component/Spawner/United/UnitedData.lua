@@ -48,6 +48,7 @@ function UnitedData.index(raw)
         upgrades = {},
         leaders = {},
         chassis = {},
+        remotes = {},
     }
     for _, ship in ipairs(raw.ships or {}) do
         data.ships[ship.id] = ship
@@ -65,6 +66,9 @@ function UnitedData.index(raw)
     end
     for _, chassis in ipairs(raw.chassis or {}) do
         data.chassis[chassis.id] = chassis
+    end
+    for _, remote in ipairs(raw.remotes or {}) do
+        data.remotes[remote.id] = remote
     end
     return data
 end

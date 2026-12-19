@@ -452,6 +452,22 @@ local UNITED_SHIP_GAP = 1.2         -- bas des fiches -> avant des socles
 local UNITED_DIAL_GAP = 0.6         -- arrière des socles -> cadrans
 local UNITED_DIAL_DEPTH = 2.6       -- encombrement d'un cadran (avec son étiquette)
 local UNITED_LEADER_GAP = 0.8       -- cadrans -> fiche du leader
+-- Engins distants (remotes) : pion rond de rayon = largeur d'un petit socle,
+-- posés sous la fiche de leur type (UNITED_REMOTE_PER_ROW par rangée).
+-- Ils n'ont pas le tag « Ship » : les vaisseaux peuvent les traverser ou
+-- s'arrêter dessus sans collision, comme sur un jeton de bombe.
+local UNITED_REMOTE_MESH =
+'{verifycache}https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/Items/tokens/round/RoundTokenDualSide.obj'
+local UNITED_REMOTE_MESH_RADIUS = 0.95   -- rayon du maillage à l'échelle 1
+local UNITED_REMOTE_MESH_HEIGHT = 0.2    -- épaisseur du maillage à l'échelle 1
+local UNITED_REMOTE_THICKNESS = 0.1      -- épaisseur voulue du pion
+local UNITED_REMOTE_GAP = 0.3            -- espace entre deux pions
+local UNITED_REMOTE_PER_ROW = 3
+local UNITED_REMOTE_TINT = { 0.55, 0.57, 0.62 } -- teinte sans image
+
+local function unitedRemoteRadius()
+    return Dim.mm_baseSize.small * Dim.mm_igu_ratio
+end
 -- Orientation des vaisseaux et des cadrans : rotation (degrés, autour de
 -- l'axe vertical) ajoutée à celle de l'ancre (la main du joueur), pour
 -- qu'ils fassent face à l'aire de jeu quel que soit le côté de la table.
@@ -622,6 +638,21 @@ local function collectUnitedPilotFiches(pilot, fiches)
     return column
 end
 
+-- Fiche d'un type de remote : une colonne à elle, ses pions en dessous
+local function collectUnitedRemoteFiche(remote, fiches)
+    if remote.fiche == nil then
+        return
+    end
+    local column = 1
+    for _, entry in ipairs(fiches) do
+        if entry.column ~= nil then
+            column = math.max(column, entry.column + 1)
+        end
+    end
+    table.insert(fiches, { fiche = copyFiche(remote.fiche), column = column, remotes = remote.quantity or 1 })
+    return column
+end
+
 -- Hauteur de la surface (table, tapis...) sous un point
 local function unitedSurfaceY(x, z, fallback)
     local ok, hits = pcall(Physics.cast, {
@@ -676,20 +707,30 @@ local function computeUnitedLayout(fiches, anchor)
                 table.insert(order, column)
             end
             column.size = column.size or entry.size
+            column.remotes = column.remotes or entry.remotes
             table.insert(column.entries, entry)
         end
     end
 
     -- Encombrement fixe (ne dépend pas de l'échelle des fiches) : vaisseaux,
     -- cadrans et marges
-    local baseDepth = 0
+    -- (pions des remotes : grille de UNITED_REMOTE_PER_ROW colonnes)
+    local baseDepth, remoteDepth, shipColumns = 0, 0, 0
+    local remoteStep = 2 * unitedRemoteRadius() + UNITED_REMOTE_GAP
     for _, column in ipairs(order) do
-        local mm = Dim.mm_baseSize[column.size or "small"] or Dim.mm_baseSize.small
-        baseDepth = math.max(baseDepth, mm * Dim.mm_igu_ratio)
+        if column.remotes then
+            local rows = math.ceil(column.remotes / UNITED_REMOTE_PER_ROW)
+            remoteDepth = math.max(remoteDepth, rows * remoteStep - UNITED_REMOTE_GAP)
+        else
+            shipColumns = shipColumns + 1
+            local mm = Dim.mm_baseSize[column.size or "small"] or Dim.mm_baseSize.small
+            baseDepth = math.max(baseDepth, mm * Dim.mm_igu_ratio)
+        end
     end
     local shipBlock = 0
     if #order > 0 then
-        shipBlock = UNITED_SHIP_GAP + baseDepth + UNITED_DIAL_GAP + UNITED_DIAL_DEPTH
+        local shipsDepth = (shipColumns > 0) and (baseDepth + UNITED_DIAL_GAP + UNITED_DIAL_DEPTH) or 0
+        shipBlock = UNITED_SHIP_GAP + math.max(shipsDepth, remoteDepth)
         if leaderEntry ~= nil then
             shipBlock = shipBlock + UNITED_LEADER_GAP
         end
@@ -702,8 +743,26 @@ local function computeUnitedLayout(fiches, anchor)
         rowWidth, rowDepth, shieldBand, leaderDepth = 0, 0, 0, 0
         for index, column in ipairs(order) do
             column.width, column.depth = 0, 0
+            -- Remotes : fiche élargie à la grille de ses pions (et aux
+            -- jetons de charge de tous les exemplaires)
+            local remoteWidth = nil
+            if column.remotes then
+                local perRow = math.min(column.remotes, UNITED_REMOTE_PER_ROW)
+                remoteWidth = perRow * remoteStep - UNITED_REMOTE_GAP
+                local charges = 0
+                for _, entry in ipairs(column.entries) do
+                    charges = math.max(charges, (entry.fiche.charge or 0) + (entry.fiche.force or 0))
+                end
+                if charges > 0 then
+                    remoteWidth = math.max(remoteWidth, 2 * UNITED_TOKEN_MARGIN + (charges - 1) * UNITED_TOKEN_STEP)
+                end
+            end
             for entryIndex, entry in ipairs(column.entries) do
                 size(entry)
+                if remoteWidth ~= nil and entry.width < remoteWidth then
+                    resizeUnitedFiche(entry.fiche, remoteWidth / entry.fiche.k)
+                    size(entry)
+                end
                 column.width = math.max(column.width, entry.width)
                 column.depth = column.depth + entry.depth + ((entryIndex > 1) and UNITED_FICHE_GAP or 0)
                 local shields = entry.shields or 0
@@ -783,15 +842,32 @@ local function computeUnitedLayout(fiches, anchor)
         local shipY = rowBottom - UNITED_SHIP_GAP - baseDepth / 2
         local dialY = rowBottom - UNITED_SHIP_GAP - baseDepth - UNITED_DIAL_GAP - UNITED_DIAL_DEPTH / 2
         for _, column in ipairs(order) do
-            local ship = origin + right * column.x + forward * shipY
-            local dial = origin + right * column.x + forward * dialY
-            local marker = dial + right * (UNITED_DIAL_DEPTH / 2 + 0.6)
-            local fallback = anchor.surfaceY or 1
-            slots[column.id] = {
-                ship = Vector(ship.x, unitedSurfaceY(ship.x, ship.z, fallback) + 0.5, ship.z),
-                dial = Vector(dial.x, unitedSurfaceY(dial.x, dial.z, fallback) + 0.5, dial.z),
-                marker = Vector(marker.x, unitedSurfaceY(marker.x, marker.z, fallback) + 1, marker.z),
-            }
+            if column.remotes then
+                -- Pions des remotes : rangées centrées sous la fiche
+                local positions = {}
+                local fallback = anchor.surfaceY or 1
+                local radius = unitedRemoteRadius()
+                for index = 1, column.remotes do
+                    local row = math.floor((index - 1) / UNITED_REMOTE_PER_ROW)
+                    local inRow = math.min(UNITED_REMOTE_PER_ROW, column.remotes - row * UNITED_REMOTE_PER_ROW)
+                    local slot = (index - 1) % UNITED_REMOTE_PER_ROW
+                    local x = column.x + (slot - (inRow - 1) / 2) * remoteStep
+                    local y = rowBottom - UNITED_SHIP_GAP - radius - row * remoteStep
+                    local p = origin + right * x + forward * y
+                    table.insert(positions, Vector(p.x, unitedSurfaceY(p.x, p.z, fallback) + 0.3, p.z))
+                end
+                slots[column.id] = { remotes = positions }
+            else
+                local ship = origin + right * column.x + forward * shipY
+                local dial = origin + right * column.x + forward * dialY
+                local marker = dial + right * (UNITED_DIAL_DEPTH / 2 + 0.6)
+                local fallback = anchor.surfaceY or 1
+                slots[column.id] = {
+                    ship = Vector(ship.x, unitedSurfaceY(ship.x, ship.z, fallback) + 0.5, ship.z),
+                    dial = Vector(dial.x, unitedSurfaceY(dial.x, dial.z, fallback) + 0.5, dial.z),
+                    marker = Vector(marker.x, unitedSurfaceY(marker.x, marker.z, fallback) + 1, marker.z),
+                }
+            end
         end
     end
 
@@ -899,6 +975,43 @@ local function spawnUnitedFiches(session, fiches, anchor, tokens)
         end
         return true
     end)
+end
+
+-- Pions ronds des remotes (un par exemplaire). remote.image : texture du
+-- maillage RoundTokenDualSide (face du dessus dans le quart bas gauche de
+-- l'image, face du dessous dans le quart haut droit) ; sans image, pion
+-- uni teinté en gris.
+local function spawnUnitedRemoteTokens(session, remotes, anchor)
+    local radius = unitedRemoteRadius()
+    local scaleXZ = radius / UNITED_REMOTE_MESH_RADIUS
+    local scaleY = UNITED_REMOTE_THICKNESS / UNITED_REMOTE_MESH_HEIGHT
+    for _, remote in ipairs(remotes or {}) do
+        for index, position in ipairs(remote.positions or {}) do
+            local token = session:track(spawnObject({
+                type = "Custom_Model",
+                position = position,
+                rotation = anchor.rotation,
+                scale = { scaleXZ, scaleY, scaleXZ },
+                sound = false,
+                snap_to_grid = false,
+            }))
+            local custom = {
+                mesh = UNITED_REMOTE_MESH,
+                collider = UNITED_REMOTE_MESH,
+                convex = true,
+                material = 3, -- carton
+                type = 0,     -- objet générique
+            }
+            if remote.image and remote.image ~= "" then
+                custom.diffuse = remote.image
+            end
+            token.setCustomObject(custom)
+            token.setColorTint(remote.image and { 1, 1, 1 } or UNITED_REMOTE_TINT)
+            token.setName((remote.quantity or 1) > 1 and (remote.name .. " " .. index) or remote.name)
+            token.setDescription((string.gsub(remote.fiche and remote.fiche.description or "", "<[^>]*>", "")))
+            token.addTag("UnitedRemote")
+        end
+    end
 end
 
 local function cloneSpawnerAccessory(session, accessoryContext, accessory, position, rotation)
@@ -1737,14 +1850,23 @@ local function spawnSquad(request, pilotCardScript)
         if listTable.United then
             unitedAnchor = unitedAnchor or unitedDefaultAnchor(spawnCard)
             collectUnitedLeader(listTable.Leader, unitedFiches)
-            local pilotColumns = {}
+            local pilotColumns, remoteColumns = {}, {}
             for index, pilot in ipairs(Pilots) do
                 if pilot.id ~= '' then
                     pilotColumns[index] = collectUnitedPilotFiches(pilot, unitedFiches)
                 end
             end
+            for index, remote in ipairs(listTable.UnitedRemotes or {}) do
+                remoteColumns[index] = collectUnitedRemoteFiche(remote, unitedFiches)
+            end
             if #unitedFiches > 0 then
                 local slots = computeUnitedLayout(unitedFiches, unitedAnchor)
+                for index, column in pairs(remoteColumns) do
+                    local slot = slots[column]
+                    if slot ~= nil then
+                        listTable.UnitedRemotes[index].positions = slot.remotes
+                    end
+                end
                 for index, column in pairs(pilotColumns) do
                     local slot = slots[column]
                     if slot ~= nil then
@@ -1800,6 +1922,9 @@ local function spawnSquad(request, pilotCardScript)
         spawnCard.setPosition(LocalPos(spawnCard, { 0, 0, 5.5 }))
 
         spawnUnitedFiches(session, unitedFiches, unitedAnchor, tokens)
+        if listTable.United then
+            spawnUnitedRemoteTokens(session, listTable.UnitedRemotes, unitedAnchor)
+        end
 
         spawnSpawnerRemotes(session, listTable.Remotes, spawnCard, accessoryContext)
 

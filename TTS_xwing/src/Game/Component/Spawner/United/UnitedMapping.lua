@@ -8,7 +8,7 @@ local UnitedMapping = {}
 
 -- Emplacement des fichiers JSON du squad builder (lecture seule).
 UnitedMapping.DATA_BASE_URL = "https://raw.githubusercontent.com/Immelman51/xwunited/main/"
-UnitedMapping.DATA_FILES = { "ships", "pilots", "upgrades", "leaders", "chassis" }
+UnitedMapping.DATA_FILES = { "ships", "pilots", "upgrades", "leaders", "chassis", "remotes" }
 
 -- Faction X-Wing United -> faction "classique" du mod.
 -- Sert uniquement à l'habillage : texture du socle, skin du cadran,
@@ -266,6 +266,16 @@ UnitedMapping.TEXT_ICONS = {
 }
 
 -- Images du squad builder (dépôt xwunited), chargées par TTS depuis GitHub
+-- Images des pions ronds des engins distants (remotes), par id de
+-- remotes.json. Une seule image par remote, plaquée sur le maillage
+-- assets/Items/tokens/round/RoundTokenDualSide.obj :
+--   - face du dessus  : carré bas gauche de l'image (u 0,04-0,56 ; v 0,03-0,55)
+--   - face du dessous : carré haut droit de l'image (u 0,44-0,96 ; v 0,42-0,94)
+-- (v est compté depuis le bas de l'image). Sans image : pion gris uni.
+-- ex. [0] = "https://raw.githubusercontent.com/Immelman51/XW-UNITED-TTS/main/assets/remotes/0.png",
+UnitedMapping.REMOTE_IMAGES = {
+}
+
 UnitedMapping.IMG_BASE = "https://raw.githubusercontent.com/Immelman51/xwunited/main/img/"
 
 -- Images d'action disponibles dans img/ ("Fo W" -> "Fo W.png")

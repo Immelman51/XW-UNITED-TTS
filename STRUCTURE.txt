@@ -31,7 +31,7 @@ pilotcharge.png     pilote). Aucun script ne les utilise directement.
 tools/
   build_save.py     LE script de construction. Il :
                      1. télécharge les données X-Wing United (ships, pilots,
-                        upgrades, leaders, chassis) depuis GitHub, ou les prend
+                        upgrades, leaders, chassis, remotes) depuis GitHub, ou les prend
                         dans ./xwunited avec l'option --local ;
                      2. les convertit en module Lua (UnitedDataEmbedded.lua) ;
                      3. lit le mod Workshop d'origine (jamais modifié), remplace

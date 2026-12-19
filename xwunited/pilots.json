@@ -325,11 +325,14 @@
                 "Title", 
                 "Talent-elite",
                 "Talent-piloting",
-                "Calculator"                
+                "Sensor",
+                "Illicit"                
                          
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
                 
                     ]
         },
@@ -377,11 +380,16 @@
             "slots": [
                 "Title",
                 "Talent-shooting",
-                "Calculator"               
+                "Sensor",
+                "Illicit"               
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+
+
 
                     ]
         },
@@ -406,11 +414,15 @@
             "slots": [
                 "Title",
                 "Talent-piloting",
-                "Calculator"
+                "Sensor",
+                "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",147]
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+
 
                     ]
         },
@@ -1616,7 +1628,7 @@
             "force": 0,
             "titleID": 0,
             "shipId": 58,
-            "modify": false,
+            "modify": true,
 		    "skill": 3,
             "points": 9,
             
@@ -1625,7 +1637,13 @@
             "ability_ENG": "<div class='text'>Before you activate, you may perform a <img class='inline-img' src='img/Br W.png'> or <img class='inline-img' src='img/Bo W.png'> action.", 
             "slots": [
                 "Talent-piloting"
-            ]
+            ],
+             "modifier_func": [
+            	["auto_equip","Title",145],
+                ["remove","Astromech"],
+                ["remove","Torpedo"],
+                ["change_chassis",11,47]
+                    ]
         },
         {
             "name_FRA": "R5-D4",
@@ -1917,8 +1935,7 @@
             "max_per_squad": 1,
             "faction": "Pirates_and_Smugglers",
             "ship": "YT-1300 Light Freighter",
-            "title": ["Millenium Falcon"],
-            "modify": true,
+            "modify": false,
 	        "charge":[0],
             "force": 0,
             "titleID": 135,
@@ -1929,7 +1946,6 @@
             "ability_FRA": "<div class='text'>Tant que vous attaquez ou défendez, si l’attaque est obstruée par un obstacle, vous pouvez lancer un dé supplémentaire.<br>Si vous défendez ou attaquez en étant à portée 0 d'un obstacle, vous pouvez lancer 1 dé supplémentaire</div>",
             "ability_ENG": "<div class='text'>While you defend or perform an attack, if the attack is obstructed by an obstacle, you may roll 1 additional die.<br>If you defend or perform an attack while being at range 0 of an obstacle, you may roll 1 additional die.", 
             "slots": [
-                "Title",
                 "Talent-elite",
                 "Talent-piloting",
                 "Talent-shooting"
@@ -1937,8 +1953,6 @@
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",135],
-                ["change_chassis",0,0]
 
             ]
         },
@@ -1971,11 +1985,11 @@
             "max_per_squad": 1,
             "faction": "Pirates_and_Smugglers",
             "ship": "YT-1300 Light Freighter",
-            "title": ["Millenium Falcon"],
+            "title": [],
             "force": 0,
             "titleID": 135,
             "shipId": 3,
-		    "modify": true,
+		    "modify": false,
             "skill": 4,
             "charge": [1,"yellow","+"],
             "points": 16,
@@ -1983,15 +1997,12 @@
             "ability_FRA": "<div class='text'>Lorsque vous devriez recevoir une carte de dégât face visible, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour la recevoir face cachée à la place.</div>",
             "ability_ENG": "<div class='text'>When you would receive a face up damage card, you may spend 1 <img class='inline-img' src='img/charge.png'> to receive it facedown instead.", 
             "slots": [
-                "Title",
-                "Talent-shooting"
+              "Talent-shooting"
                 
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",135],
-                ["change_chassis",0,0]
-                
+            	
             ]
         },
        
@@ -2174,13 +2185,13 @@
                 "Title",
                 "Talent-leadership",
                 "Talent-shooting",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                 
                     ]
         },
@@ -2371,7 +2382,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -2440,7 +2451,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -2577,8 +2588,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2608,8 +2618,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2640,8 +2649,7 @@
             ],
             "modifier_func": [
                 ["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2672,8 +2680,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",144],
-                ["auto_equip", "Droid",237],
-                ["remove","Modification"]
+                ["auto_equip", "Droid",237]
                     ]
         },
         {
@@ -2982,7 +2989,8 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",138],
-                ["remove","Illicit"]
+                ["also_Occupies","Modification"]
+                
                     ]
         },
 {
@@ -3057,7 +3065,8 @@
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",137]
+            	["auto_equip","Title",137],
+                ["also_Occupies","Illicit"]
                     ]
         },
 {
@@ -3124,13 +3133,13 @@
                 "Title",
                 "Talent-elite",
                 "Talent-shooting",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                     ]
         },
          {
@@ -3154,13 +3163,13 @@
                 "Title",
                 "Talent-elite",
                 "Force-Base",
-                "Gunner",
-                "Cannon",
+                "Weapon",
                 "Illicit"
                 
             ],
             "modifier_func": [
-            	["auto_equip","Title",139]
+            	["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]
                
                     ]
         },
@@ -3979,8 +3988,8 @@
             "skill": 2,
             "points": 10,
             
-            "ability_FRA": "<div class='text'>Lorsqu'un vaisseau allié à portée 0-3 effectue une attaque principale, si le défenseur est dans son <img class='inline-img' src='img/bulls.png'>, avant l'étape 'Neutraliser les résultats', le vaisseau allié peut dépenser 1 jeton calcul pour annuler un résultat <img class='inline-img' src='img/Ev W.png'>.</div>",
-            "ability_ENG": "<div class='text'>While a friendly ship at range 0-3 performs a primary attack, if the defender is in its <img class='inline-img' src='img/bulls.png'>, before the Neutralize Results step, the friendly ship may spend 1 calculate token to cancel 1 <img class='inline-img' src='img/Ev W.png'> result.</div>",
+            "ability_FRA": "<div class='text'>Lorsqu'un vaisseau allié à portée 0-3 effectue une attaque, si le défenseur est dans son <img class='inline-img' src='img/bulls.png'>, avant l'étape 'Neutraliser les résultats', le vaisseau allié peut dépenser 1 jeton calcul pour annuler un résultat <img class='inline-img' src='img/Ev W.png'>.</div>",
+            "ability_ENG": "<div class='text'>While a friendly ship at range 0-3 performs an attack, if the defender is in its <img class='inline-img' src='img/bulls.png'>, before the Neutralize Results step, the friendly ship may spend 1 calculate token to cancel 1 <img class='inline-img' src='img/Ev W.png'> result.</div>",
             "slots": [
                 "Talent-leadership"               
             ]
@@ -4021,8 +4030,8 @@
             "skill": 3,
             "points": 11,
             
-            "ability_FRA": "<div class='text'>Lorsqu'un vaisseau à portée 0-3 effectue une attaque principale, s'il n'est pas dans l'arc de tir du défenseur et qu'il est calculateur, il peut relancer 1 dé d'attaque.</div>",
-            "ability_ENG": "<div class='text'>While a friendly ship at range 0-3 performs a primary attack, if it is not in the defender's firing arc and if it is calculating, it may reroll 1 attack die.</div>",
+            "ability_FRA": "<div class='text'>Lorsqu'un vaisseau allié à portée 0-3 effectue une attaque, s'il n'est pas dans l'arc de tir du défenseur et qu'il est calculateur, il peut relancer 1 dé d'attaque.</div>",
+            "ability_ENG": "<div class='text'>While a friendly ship at range 0-3 performs an attack, if it is not in the defender's firing arc and if it is calculating, it may reroll 1 attack die.</div>",
             "slots": [
                 "Talent-leadership",
                 "Talent-piloting"
@@ -7273,7 +7282,7 @@
             "charge":[0],
             "force": 0,
             "titleID": 0,
-            "shipId": 52,
+            "shipId": 58,
             "skill": 1,
             "points": 8,
             "ability_FRA": "<div class='text'></div>",
@@ -7292,7 +7301,7 @@
             "charge":[0],
             "force": 0,
             "titleID": 0,
-            "shipId": 52,
+            "shipId": 58,
             "skill": 5,
             "points": 10,
             "ability_FRA": "<div class='text'>Lorsque vous défendez ou effectuez une attaque principale, si la vitesse de votre manoeuvre révélée est plus grande que celle de l'ennemi, lancez 1 dé supplémentaire.</div>",
@@ -7313,7 +7322,7 @@
             "charge":[0],
             "force": 0,
             "titleID": 0,
-            "shipId": 52,
+            "shipId": 58,
             "skill": 3,
             "points": 9,
             "ability_FRA": "<div class='text'>Lorsque vous défendez ou attaquez, si la vitesse de votre manoeuvre révélée est plus grande que celle de l'ennemi, vous pouvez relancer vos résultats vierges.</div>",
@@ -7333,7 +7342,7 @@
             "charge":[0],
             "force": 0,
             "titleID": 0,
-            "shipId": 52,
+            "shipId": 58,
             "skill": 3,
             "points": 10,
             "ability_FRA": "<div class='text'>Lorsque vous défendez ou attaquez, si la vitesse de votre manoeuvre révélée est la même que celle de l'ennemi, les dés de ce vaisseau ne peuvent pas être modifiés.</div>",
@@ -7353,7 +7362,7 @@
             "charge":[0],
             "force": 1,
             "titleID": 0,
-            "shipId": 52,
+            "shipId": 58,
             "skill": 4,
             "points": 9,
             "ability_FRA": "<div class='text'>Avant de révéler votre manoeuvre, vous pouvez dépenser 1 <img class='inline-img' src='img/fo.png'> pour faire un tonneau (ce n'est pas une action).</div>",
@@ -7589,7 +7598,7 @@
             "max_per_squad": 1,
             "modify": false,
 		    "faction": "ISB",
-            "ship": "Alpha Class Starwing",
+            "ship": "Alpha-Class Star wing",
             "charge":[0],
             "force": 0,
             "titleID": 0,
@@ -9362,11 +9371,14 @@
             "slots": [
                 "Title", 
                 "Talent-shooting",
-                "Calculator"       
+                "Sensor",
+                "Illicit"       
            ],
            "modifier_func": [
-            	["auto_equip","Title",147]
-          
+            	["auto_equip","Title",147],
+                ["auto_equip","Sensor",75],
+                ["also_Occupies","Modification"]
+         
                 
                     ]
            
@@ -10877,14 +10889,18 @@
               "points": 11,
               "ability_FRA": "<div class='text'>Pendant la phase d’engagement, après qu’un autre vaisseau à portée 0–3 a été détruit, vous pouvez dépenser 1 <img class='inline-img' src='img/charge.png'> pour effectuer une action, même si vous êtes stressé.",
               "ability_ENG": "<div class='text'>During the Engagement Phase, after another ship at range 0-3 is destroyed, you may spend 1 charge to perform an action, even while stressed.",
+              "title": ["Xanadu Blood"],
               "slots": [     
               "Title",
               "Talent-elite",
-              "Talent-shooting"
+              "Talent-shooting",
+              "Payload",
+              "Crew"
                       
           ],
           "modifier_func": [
-                ["auto_equip","Title",137]                       
+                ["auto_equip","Title",137],
+                ["also_Occupies","Illicit"]                       
             ]  
           },
           {
@@ -10977,12 +10993,12 @@
             "Talent-elite",
             "Talent-piloting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11006,12 +11022,12 @@
             "Title",
             "Talent-shooting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11035,12 +11051,12 @@
             "Title",
             "Talent-piloting",
             "Talent-shooting",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -11064,12 +11080,12 @@
             "Title",
             "Talent-elite",
             "Force-Base",
-            "Gunner",
-            "Cannon",
+            "Weapon",
             "Illicit"                   
         ],
         "modifier_func": [
-                ["auto_equip","Title",139]                       
+                ["auto_equip","Title",139],
+                ["also_Occupies","Torpedo"]                       
             ]  
         },
         {
@@ -13131,7 +13147,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -13200,7 +13216,7 @@
             ],
             "modifier_func": [
             	["auto_equip","Title",130],
-                ["remove","Crew"]
+                ["remove","Modification"]
                 
                     ]
         },
@@ -13218,8 +13234,8 @@
             "skill": 3,
             "charge": [1,"yellow","0"],
             "points": 7,
-            "ability_FRA": "<div class='text'>Pendant la phase système, vous pouvez dépenser ou récupérer votre charge.<br><img class='inline-img' src='img/charge.png'> active : Lorque vous prenez 1 dégat, recevez 1 jeton calcul.<br><img class='inline-img' src='img/charge.png'> inactive : Lorsque vous attaquez, vous pouvez dépenser 1 jeton calcul pour modifier un résultat vierge en <img class='inline-img' src='img/hit.png'>.</div>",
-            "ability_ENG": "<div class='text'>During System Phase, you may spend or recover your charge.<br><img class='inline-img' src='img/charge.png'> active : When you receive a damage, gain 1 calculate token.<br><img class='inline-img' src='img/charge.png'> inactive : While you attack, you may spend 1 calculate token to modify 1 blank result into a <img class='inline-img' src='img/hit.png'> result.</div>",
+            "ability_FRA": "<div class='text'>Pendant la phase système, vous pouvez dépenser ou récupérer votre charge.<br><img class='inline-img' src='img/charge.png'> active : Lorque vous prenez 1 dégat, recevez 1 jeton calcul.<br><img class='inline-img' src='img/charge.png'> inactive : Si vous êtes détruit, vous pouvez brouiller un vaisseau à portée 0-2.</div>",
+            "ability_ENG": "<div class='text'>During System Phase, you may spend or recover your charge.<br><img class='inline-img' src='img/charge.png'> active : When you receive a damage, gain 1 calculate token.<br><img class='inline-img' src='img/charge.png'> inactive : If you are destroyed, you may jam a ship at range 0-2.</div>",
             "slots": [
                 
             ]
@@ -13957,567 +13973,11 @@
                 "Talent-piloting"
             ]
         },
-        {
-            "name_FRA": "Cache Rebelle",
-            "name_ENG": "Rebel Cache",
-            "id": 610,
-            "max_per_squad": 8,
-            "faction": "Rebel_Alliance",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 0,
-            "points": 1,
-            
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsque vous êtes touché par une attaque, vous devez dépenser votre charge si elle est active. Dans ce cas, annulez l'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When you are hit by an attack, you must spend your charge if active. If you do, cancel the attack.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cache Rebelle",
-            "name_ENG": "Rebel Cache",
-            "id": 611,
-            "max_per_squad": 8,
-            "faction": "Partisans",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 0,
-            "points": 1,
-            
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsque vous êtes touché par une attaque, vous devez dépenser votre charge si elle est active. Dans ce cas, annulez l'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When you are hit by an attack, you must spend your charge if active. If you do, cancel the attack.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cache Rebelle",
-            "name_ENG": "Rebel Cache",
-            "id": 612,
-            "max_per_squad": 8,
-            "faction": "Phoenix_Cell",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 0,
-            "points": 1,
-            
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsque vous êtes touché par une attaque, vous devez dépenser votre charge si elle est active. Dans ce cas, annulez l'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When you are hit by an attack, you must spend your charge if active. If you do, cancel the attack.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Sonde Impériale",
-            "name_ENG": "Imperial Probe",
-            "id": 613,
-            "max_per_squad": 8,
-            "faction": "Imperial_Academy",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 3,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez regarder le cadran d'un vaisseau à portée 0-3.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During System Phase, you may look at the maneuver from a ship at range 0-3.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Sonde Impériale",
-            "name_ENG": "Imperial Probe",
-            "id": 614,
-            "max_per_squad": 8,
-            "faction": "ISB",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 3,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez regarder le cadran d'un vaisseau à portée 0-3.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During System Phase, you may look at the maneuver from a ship at range 0-3.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Sonde Impériale",
-            "name_ENG": "Imperial Probe",
-            "id": 615,
-            "max_per_squad": 8,
-            "faction": "Imperial_Elite_Squadrons",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 3,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez regarder le cadran d'un vaisseau à portée 0-3.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During System Phase, you may look at the maneuver from a ship at range 0-3.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Butin Dérobé",
-            "name_ENG": "Stolen Cargo",
-            "id": 616,
-            "max_per_squad": 8,
-            "faction": "Pirates_and_Smugglers",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau récupère une charge sur une de ses améliorations.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship recovers a charge on 1 of its upgrades.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Butin Dérobé",
-            "name_ENG": "Stolen Cargo",
-            "id": 617,
-            "max_per_squad": 8,
-            "faction": "Bounty_Hunters_Guild",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau récupère une charge sur une de ses améliorations.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship recovers a charge on 1 of its upgrades.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Butin Dérobé",
-            "name_ENG": "Stolen Cargo",
-            "id": 618,
-            "max_per_squad": 8,
-            "faction": "Hutt_Cartel",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau récupère une charge sur une de ses améliorations.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship recovers a charge on 1 of its upgrades.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Balise de détection",
-            "name_ENG": "Sensor Buoy Suite",
-            "id": 619,
-            "max_per_squad": 8,
-            "faction": "First_Order_Vanguard",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 7,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez verrouiller un vaisseau à portée 0-2. Lorsqu'un vaisseau allié attaque un vaisseau que vous avez verrouillé, il peut relancer 1 dé d'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During system phase, you may acquire a lock on a ship at range 0-2. When a friedly ship performs an attack against a ship you have a lock on, it can reroll an attack die.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Balise de détection",
-            "name_ENG": "Sensor Buoy Suite",
-            "id": 620,
-            "max_per_squad": 8,
-            "faction": "First_Order_Specialists",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 7,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez verrouiller un vaisseau à portée 0-2. Lorsqu'un vaisseau allié attaque un vaisseau que vous avez verrouillé, il peut relancer 1 dé d'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During system phase, you may acquire a lock on a ship at range 0-2. When a friedly ship performs an attack against a ship you have a lock on, it can reroll an attack die.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Balise de détection",
-            "name_ENG": "Sensor Buoy Suite",
-            "id": 621,
-            "max_per_squad": 8,
-            "faction": "Imperial_Remnants",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 7,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Pendant la phase système, vous pouvez verrouiller un vaisseau à portée 0-2. Lorsqu'un vaisseau allié attaque un vaisseau que vous avez verrouillé, il peut relancer 1 dé d'attaque.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. During system phase, you may acquire a lock on a ship at range 0-2. When a friedly ship performs an attack against a ship you have a lock on, it can reroll an attack die.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Relais de communication",
-            "name_ENG": "Comms Relay",
-            "id": 622,
-            "max_per_squad": 8,
-            "faction": "Jedi_Order",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-2 coordonne, il peut cibler un vaisseau à portée 0-2 de vous.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-2 coordinates, it can target a ship at range 0-2 of you.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Relais de communication",
-            "name_ENG": "Comms Relay",
-            "id": 623,
-            "max_per_squad": 8,
-            "faction": "Clone_Army",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-2 coordonne, il peut cibler un vaisseau à portée 0-2 de vous.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-2 coordinates, it can target a ship at range 0-2 of you.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Relais de communication",
-            "name_ENG": "Comms Relay",
-            "id": 624,
-            "max_per_squad": 8,
-            "faction": "Naboo_Defense_Force",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 1,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-2 coordonne, il peut cibler un vaisseau à portée 0-2 de vous.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-2 coordinates, it can target a ship at range 0-2 of you.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Leurre",
-            "name_ENG": "Decoy",
-            "id": 625,
-            "max_per_squad": 8,
-            "faction": "New_Republic_Patrol",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 4,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 est la cible d'un verrouillage, vous êtes verrouillé à la place.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 is targeted for a lock acquisition, you are locked in its place instead.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Leurre",
-            "name_ENG": "Decoy",
-            "id": 626,
-            "max_per_squad": 8,
-            "faction": "Colossus",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 4,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 est la cible d'un verrouillage, vous êtes verrouillé à la place.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 is targeted for a lock acquisition, you are locked in its place instead.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Leurre",
-            "name_ENG": "Decoy",
-            "id": 627,
-            "max_per_squad": 8,
-            "faction": "Heroes_of the Resistance",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 4,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 est la cible d'un verrouillage, vous êtes verrouillé à la place.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 is targeted for a lock acquisition, you are locked in its place instead.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cellule énergétique",
-            "name_ENG": "Energy Cell",
-            "id": 628,
-            "max_per_squad": 8,
-            "faction": "Trade_Federation",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 6,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau répare une de ses cartes de dégats face ouverte ou effectue une action <img class='inline-img' src='img/Sl W.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship repairs 1 of its faceup damage card or performs a <img class='inline-img' src='img/Sl W.png'> action.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cellule énergétique",
-            "name_ENG": "Energy Cell",
-            "id": 629,
-            "max_per_squad": 8,
-            "faction": "Separatist_Government",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 6,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau répare une de ses cartes de dégats face ouverte ou effectue une action <img class='inline-img' src='img/Sl W.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship repairs 1 of its faceup damage card or performs a <img class='inline-img' src='img/Sl W.png'> action.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cellule énergétique",
-            "name_ENG": "Energy Cell",
-            "id": 630,
-            "max_per_squad": 8,
-            "faction": "Agents_of_Chaos",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[2,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 6,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Après qu'un vaisseau qui a entièrement exécuté une manoeuvre se retrouve à portée 0-1 de vous, vous pouvez dépenser 1 charge. Dans ce cas, le vaisseau répare une de ses cartes de dégats face ouverte ou effectue une action <img class='inline-img' src='img/Sl W.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. After a ship which fully executed a maneuver becomes at range 0-1 of you, you may spend a charge. If you do, the ship repairs 1 of its faceup damage card or performs a <img class='inline-img' src='img/Sl W.png'> action.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Réserve de Beskar",
-            "name_ENG": "Beskar Supply",
-            "id": 631,
-            "max_per_squad": 8,
-            "faction": "Mandalorian_Clans",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 5,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 défend, il peut modifier un résultat <img class='inline-img' src='img/crit.png'> en résultat <img class='inline-img' src='img/hit.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 defends, it can modifiy a <img class='inline-img' src='img/crit.png'> result into a <img class='inline-img' src='img/hit.png'> result.</div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4]
-            ]
-        },
-        {
-            "name_FRA": "Cargaison d'épices",
-            "name_ENG": "Spice Cargo",
-            "id": 632,
-            "max_per_squad": 8,
-            "faction": "Crime_Syndicates",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 5,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-2 utilise une charge d'une amélioration <img class='inline-img' src='img/Illicit.png'>, vous pouvez dépenser votre <img class='inline-img' src='img/charge.png'> pour récupérer la charge sur l'amélioration <img class='inline-img' src='img/Illicit.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-2 spends a charge on a <img class='inline-img' src='img/Illicit.png'> upgrade, you may spend your <img class='inline-img' src='img/charge.png'> to recover the charge on your <img class='inline-img' src='img/Illicit.png'> upgrade.</div>",
-            "slots": [
-                "Special"
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4],
-                ["auto_equip","Special",363]
-            ]
-        },
-        {
-            "name_FRA": "Cargaison d'armes",
-            "name_ENG": "Weapon Cargo",
-            "id": 633,
-            "max_per_squad": 8,
-            "faction": "Crime_Syndicates",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[1,"yellow",0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 5,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+4 Logistic. Lorsqu'un vaisseau allié à portée 0-1 attaque, vous dépensez 1 charge. Dans ce cas, ce vaisseau peut modifier un résultat <img class='inline-img' src='img/hit.png'> en résultat <img class='inline-img' src='img/crit.png'>.</div>",
-            "ability_ENG": "<div class='text'>+4 Logistic. When a friendly ship at range 0-1 performs an attack, you may spend 1 charge. If you do, this ship may modify a <img class='inline-img' src='img/hit.png'> result into a <img class='inline-img' src='img/crit.png'> result.</div>",
-            "slots": [
-                "Special"
-            ],
-            "modifier_func": [
-                ["add_logistic_points",4],
-                ["auto_equip","Special",364]
-            ]
-        },
-        {
-            "name_FRA": "Coffre de crédits",
-            "name_ENG": "Credits Safe",
-            "id": 634,
-            "max_per_squad": 8,
-            "faction": "Black_Sun",
-            "ship": "Logistic Supply",
-            "modify": true,
-            "charge":[0],
-            "force": 0,
-            "titleID": 0,
-            "shipId": 109,
-            "skill": 5,
-            "points": 1,
-            "ability_FRA": "<div class='text'>+5 Logistic. </div>",
-            "ability_ENG": "<div class='text'>+5 Logistic. </div>",
-            "slots": [
-            ],
-            "modifier_func": [
-                ["add_logistic_points",5]
-            ]
-        },
+       
         {
             "name_FRA": "KRONOS-327",
             "name_ENG": "KRONOS-327",
-            "id": 635,
+            "id": 610,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14544,7 +14004,7 @@
         {
             "name_FRA": "Ziro Desilijic Tiure",
             "name_ENG": "Ziro Desilijic Tiure",
-            "id": 636,
+            "id": 611,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14566,7 +14026,7 @@
         {
             "name_FRA": "4-A7",
             "name_ENG": "4-A7",
-            "id": 637,
+            "id": 612,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "G9 Rigger Freighter",
@@ -14592,7 +14052,7 @@
         {
             "name_FRA": "Darts D'Nar",
             "name_ENG": "Darts D'Nar",
-            "id": 638,
+            "id": 613,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14613,7 +14073,7 @@
         {
             "name_FRA": "Agruss",
             "name_ENG": "Agruss",
-            "id": 639,
+            "id": 614,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14634,7 +14094,7 @@
         {
             "name_FRA": "Savage Opress",
             "name_ENG": "Savage Opress",
-            "id": 640,
+            "id": 615,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14656,7 +14116,7 @@
          {
             "name_FRA": "Raney",
             "name_ENG": "Raney",
-            "id": 641,
+            "id": 616,
             "max_per_squad": 1,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14677,7 +14137,7 @@
          {
             "name_FRA": "Esclavagiste Zyggerien",
             "name_ENG": "Zyggerian Slaver",
-            "id": 642,
+            "id": 617,
             "max_per_squad": 8,
             "faction": "Agents_of_Chaos",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14698,7 +14158,7 @@
         {
             "name_FRA": "Anakin Skywalker",
             "name_ENG": "Anakin Skywalker",
-            "id": 643,
+            "id": 618,
             "max_per_squad": 1,
             "faction": "Jedi_Order",
             "ship": "G9 Rigger Freighter",
@@ -14725,7 +14185,7 @@
         {
             "name_FRA": "Ahsoka Tano",
             "name_ENG": "Ahsoka Tano",
-            "id": 644,
+            "id": 619,
             "max_per_squad": 1,
             "faction": "Jedi_Order",
             "ship": "G9 Rigger Freighter",
@@ -14748,7 +14208,7 @@
         {
             "name_FRA": "Beezer Fortuna",
             "name_ENG": "Beezer Fortuna",
-            "id": 645,
+            "id": 620,
             "max_per_squad": 8,
             "faction": "Partisans",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14770,7 +14230,7 @@
         {
             "name_FRA": "Arane Oreida",
             "name_ENG": "Arane Oreida",
-            "id": 646,
+            "id": 621,
             "max_per_squad": 8,
             "faction": "Partisans",
             "ship": "YV-865 Aurore-Class Freighter",
@@ -14791,7 +14251,7 @@
         {
             "name_FRA": "Eeth Koth",
             "name_ENG": "Eeth Koth",
-            "id": 647,
+            "id": 622,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14809,10 +14269,11 @@
                 "Force-Base",
                 "Talent-shooting"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Depa Billaba",
             "name_ENG": "Depa Billaba",
-            "id": 648,
+            "id": 623,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14830,10 +14291,11 @@
                 "Force-base",
                 "Talent-piloting"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Saesee Tiin",
             "name_ENG": "Saesee Tiin",
-            "id": 649,
+            "id": 624,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",
@@ -14851,10 +14313,11 @@
                 "Force-base",
                 "Talent-leadership"   
             ]
-        },{
+        },
+        {
             "name_FRA": "Rana",
             "name_ENG": "Rana",
-            "id": 650,
+            "id": 625,
             "max_per_squad":1,
             "modify": false,
             "faction": "Jedi_Order",

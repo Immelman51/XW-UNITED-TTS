@@ -9,7 +9,7 @@ les fichiers de TTS_xwing/src, ajoute les nouveaux modules, met à jour l'UI
 XML du vaisseau modèle, puis écrit une NOUVELLE sauvegarde dans Saves/.
 
 Avant cela, les données X-Wing United (ships, pilots, upgrades, leaders,
-chassis) sont téléchargées depuis GitHub (lecture seule), décodées ici et
+chassis, remotes) sont téléchargées depuis GitHub (lecture seule), décodées ici et
 converties en module Lua (UnitedDataEmbedded.lua) intégré au mod : TTS n'a
 plus de JSON à décoder au chargement.
 
@@ -48,6 +48,9 @@ DATA_FIELDS = {
     "upgrades": (["id", "slot", "charge", "force", "add_Data"], ["name", "effect"]),
     "leaders": (["leaderid", "leaderfaction", "charge", "logistic"], ["leadername", "leaderability"]),
     "chassis": (["id"], ["name", "effect"]),
+    # Engins distants (remotes) : une fiche par type, des pions ronds
+    "remotes": (["id", "factions", "charge", "stats", "skill", "chassis", "points", "logistic",
+                 "max_per_squad"], ["name", "ability"]),
 }
 
 # Modules à injecter : nom du module -> GUID de l'objet qui le porte
@@ -218,7 +221,7 @@ def generate_data_module(use_local):
         f"-- Source : {source}",
         f"-- Généré le : {stamp}",
         "",
-        "local D = { ships = {}, pilots = {}, upgrades = {}, leaders = {}, chassis = {} }",
+        "local D = { ships = {}, pilots = {}, upgrades = {}, leaders = {}, chassis = {}, remotes = {} }",
         f"D.generated = {lua_value(stamp)}",
         "",
     ]
